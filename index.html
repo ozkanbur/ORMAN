@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarakçı Son Depo ERP | OGM Ayancık</title>
+  <style>
+    /* ==========================================================================
+       TARAKÇI SON DEPO ERP - TEK DOSYA MOBİL & MASAÜSTÜ KURUMSAL TEMA
+       ========================================================================== */
+    :root {
+      --ogm-koyu: #143627;
+      --ogm-ana: #1e4d38;
+      --ogm-orta: #2b6cb0;
+      --ogm-vurgu: #2f855a;
+      --ogm-acik: #e6f4ea;
+      --altin: #b7791f;
+      --altin-acik: #fefcbf;
+      --kirmizi: #c53030;
+      --kirmizi-acik: #fff5f5;
+      --mavi: #2b6cb0;
+      --mavi-acik: #ebf8ff;
+      --arkaplan: #f3f6f4;
+      --kart: #ffffff;
+      --metin: #1a202c;
+      --metin-ikincil: #4a5568;
+      --sinir: #d8e2dc;
+      --golge: 0 2px 10px rgba(20, 54, 39, 0.06);
+      --radius: 10px;
+      --sidebar-genislik: 265px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--arkaplan);
+      color: var(--metin);
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sol Menü (Masaüstü) */
+    .sidebar {
+      width: var(--sidebar-genislik);
+      background: linear-gradient(180deg, var(--ogm-koyu) 0%, #0f291e 100%);
+      color: #f0fff4;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-marka {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-kurum {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ae6b4;
+      font-weight: 600;
+    }
+
+    .sidebar-baslik {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sidebar-alt {
+      font-size: 0.76rem;
+      color: #cbd5e0;
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0.9rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      overflow-y: auto;
+    }
+
+    .nav-grup-baslik {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a0aec0;
+      padding: 0.4rem 0.75rem 0.25rem;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.68rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 0.89rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-btn.aktif {
+      background: var(--ogm-vurgu);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-ikon {
+      width: 22px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .sidebar-altbilgi {
+      padding: 0.95rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      color: #cbd5e0;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar-altbilgi strong {
+      color: #9ae6b4;
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    /* Ana İçerik Alanı */
+    .ana-alan {
+      margin-left: var(--sidebar-genislik);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ust-bar {
+      background: var(--kart);
+      border-bottom: 1px solid var(--sinir);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+
+    .sayfa-baslik-alani h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ogm-koyu);
+    }
+
+    .sayfa-baslik-alani p {
+      font-size: 0.81rem;
+      color: var(--metin-ikincil);
+    }
+
+    .ust-aksiyonlar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Bulut Senkronizasyon Durum Hapı */
+    .bulut-durum-hap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--sinir);
+      background: #f8fafc;
+      color: var(--metin-ikincil);
+      cursor: pointer;
+    }
+
+    .bulut-durum-hap.bagli {
+      background: var(--ogm-acik);
+      color: #22543d;
+      border-color: #9ae6b4;
+    }
+
+    .bulut-durum-hap.yerel {
+      background: #edf2f7;
+      color: #4a5568;
+      border-color: #cbd5e0;
+    }
+
+    .bulut-durum-hap.hata {
+      background: var(--kirmizi-acik);
+      color: #9b2c2c;
+      border-color: #feb2b2;
+    }
+
+    .icerik-kapsayici {
+      padding: 1.25rem 1.5rem 2.5rem;
+      max-width: 1480px;
+      width: 100%;
+    }
+
+    .modul-bolum {
+      display: none;
+    }
+
+    .modul-bolum.aktif {
+      display: block;
+    }
+
+    /* Kartlar ve Izgaralar */
+    .kart {
+      background: var(--kart);
+      border: 1px solid var(--sinir);
+      border-radius: var(--radius);
+      box-shadow: var(--golge);
+      padding: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .kart.vurgu-kart {
+      border-top: 4px solid var(--ogm-vurgu);
+    }
+
+    .kart-baslik {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #edf2f7;
+      flex-wrap: wrap;
+    }
+
+    .kart-baslik h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ogm-koyu);
+    }
+
+    .kpi-izgara {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-kart {
+      background: var(--kart);
+      border: 1px solid var(--sinir);
+      border-left: 4px solid var(--ogm-vurgu);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+      box-shadow: var(--golge);
+    }
+
+    .kpi-kart.uyari { border-left-color: var(--altin); }
+    .kpi-kart.tehlike { border-left-color: var(--kirmizi); }
+    .kpi-kart.bilgi { border-left-color: var(--mavi); }
+
+    .kpi-etiket {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--metin-ikincil);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-deger {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ogm-koyu);
+      margin: 0.2rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-alt {
+      font-size: 0.76rem;
+      color: var(--metin-ikincil);
+    }
+
+    .dashboard-iki-sutun {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .cubuk-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .cubuk-oge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .cubuk-ust {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .cubuk-iz {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cubuk-dolgu {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ogm-ana), var(--ogm-vurgu));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .cubuk-dolgu.parsel {
+      background: linear-gradient(90deg, #2b6cb0, #4299e1);
+    }
+
+    .oran-kutu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mini-bar {
+      flex: 1;
+      height: 8px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    .mini-bar-ic {
+      height: 100%;
+      background: var(--ogm-vurgu);
+    }
+
+    /* Butonlar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-ana { background: var(--ogm-ana); color: #ffffff; }
+    .btn-ana:hover { background: var(--ogm-koyu); }
+
+    .btn-ikincil { background: #ffffff; color: var(--metin); border-color: var(--sinir); }
+    .btn-ikincil:hover { background: #f7fafc; border-color: #cbd5e0; }
+
+    .btn-basari { background: var(--ogm-vurgu); color: #ffffff; }
+    .btn-basari:hover { background: #276749; }
+
+    .btn-tehlike { background: #fff5f5; color: var(--kirmizi); border-color: #feb2b2; }
+    .btn-tehlike:hover { background: #fed7d7; }
+
+    .btn-kucuk { padding: 0.28rem 0.58rem; font-size: 0.75rem; }
+
+    /* Form Elemanları */
+    .form-izgara {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .form-grup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-grup label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--metin-ikincil);
+    }
+
+    .form-kontrol {
+      padding: 0.5rem 0.68rem;
+      border: 1px solid var(--sinir);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--metin);
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .form-kontrol:focus {
+      outline: none;
+      border-color: var(--ogm-vurgu);
+      box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.15);
+    }
+
+    /* Tablolar */
+    .tablo-sarici {
+      overflow-x: auto;
+      border: 1px solid var(--sinir);
+      border-radius: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    thead th {
+      background: #edf3ef;
+      color: var(--ogm-koyu);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 2px solid var(--sinir);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: #f8fbf9; }
+
+    tfoot td {
+      background: #f0f5f2;
+      font-weight: 700;
+      padding: 0.6rem 0.7rem;
+      border-top: 2px solid var(--sinir);
+    }
+
+    .sayi {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Rozetler */
+    .rozet {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .rozet-yesil { background: var(--ogm-acik); color: #22543d; border: 1px solid #9ae6b4; }
+    .rozet-kirmizi { background: var(--kirmizi-acik); color: #9b2c2c; border: 1px solid #feb2b2; }
+    .rozet-sari { background: var(--altin-acik); color: #744210; border: 1px solid #f6e05e; }
+    .rozet-mavi { background: var(--mavi-acik); color: #2c5282; border: 1px solid #90cdf4; }
+    .rozet-gri { background: #edf2f7; color: #2d3748; border: 1px solid #cbd5e0; }
+
+    .filtre-satiri {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filtre-satiri .form-kontrol {
+      width: auto;
+      min-width: 165px;
+    }
+
+    .durum-buton {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .durum-sekmeler {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .sekme-btn {
+      padding: 0.34rem 0.7rem;
+      border: 1px solid var(--sinir);
+      background: #ffffff;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--metin-ikincil);
+      cursor: pointer;
+    }
+
+    .sekme-btn.aktif {
+      background: var(--ogm-koyu);
+      color: #ffffff;
+      border-color: var(--ogm-koyu);
+    }
+
+    .parsel-etiket {
+      display: inline-block;
+      padding: 0.16rem 0.48rem;
+      background: #edf2f7;
+      border: 1px dashed #a0aec0;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .excel-yukleme-alani {
+      background: #f0f7f4;
+      border: 2px dashed #68d391;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .eslestirme-kutusu, .yedek-kutu {
+      background: #f8fafc;
+      border: 1px solid var(--sinir);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .kod-kutusu {
+      width: 100%;
+      height: 220px;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.75rem;
+      border: 1px solid var(--sinir);
+      border-radius: 6px;
+      background: #1a202c;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+
+    /* Resmi A4 Tutanak */
+    .a4-sarici {
+      overflow-x: auto;
+    }
+
+    .a4-kagit {
+      background: #ffffff;
+      border: 1px solid #cbd5e0;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      max-width: 210mm;
+      min-height: 270mm;
+      margin: 0 auto;
+      padding: 16mm 14mm;
+      color: #000000;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .resmi-baslik {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11.5pt;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .tutanak-ana-ad {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      font-size: 12pt;
+      letter-spacing: 0.04em;
+    }
+
+    .resmi-ust-bilgi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 10.5pt;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 1px solid #000000;
+    }
+
+    .pusula-kutusu {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      font-size: 10pt;
+    }
+
+    .pusula-icerik {
+      margin-top: 4px;
+      line-height: 1.45;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 9.5pt;
+    }
+
+    .resmi-tablo {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      margin-bottom: 14px;
+    }
+
+    .resmi-tablo th, .resmi-tablo td {
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    .resmi-tablo th { text-align: center; font-weight: bold; }
+
+    .resmi-beyan {
+      font-size: 10.5pt;
+      text-align: justify;
+      line-height: 1.5;
+      margin: 14px 0 28px;
+    }
+
+    .imza-bloklari {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 10.5pt;
+    }
+
+    .imza-rol { font-weight: bold; text-decoration: underline; margin-bottom: 4px; }
+    .imza-seflik { font-size: 9.5pt; margin-bottom: 10px; }
+    .imza-ad { font-weight: bold; font-size: 11pt; }
+    .imza-unvan { font-size: 9.5pt; margin-bottom: 28px; }
+    .imza-cizgi { border-top: 1px dotted #000000; width: 150px; margin: 0 auto; padding-top: 3px; font-size: 9pt; }
+
+    /* Bildirim (Toast) */
+    .toast-kutu {
+      position: fixed;
+      bottom: 1.1rem;
+      right: 1.1rem;
+      left: auto;
+      background: var(--ogm-koyu);
+      color: #ffffff;
+      padding: 0.72rem 1.1rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-kutu.goster { opacity: 1; transform: translateY(0); }
+
+    /* Mobil Görünüm: Yatay Kaydırılabilir Kompakt Üst Menü */
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: auto;
+        z-index: 120;
+      }
+      .sidebar-marka {
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sidebar-kurum, .sidebar-alt, .sidebar-altbilgi, .nav-grup-baslik {
+        display: none;
+      }
+      .sidebar-baslik {
+        font-size: 1rem;
+        margin-top: 0;
+      }
+      .sidebar-nav {
+        flex-direction: row;
+        padding: 0.45rem 0.65rem;
+        gap: 0.35rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-btn {
+        padding: 0.48rem 0.72rem;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+      .ana-alan { margin-left: 0; }
+      .ust-bar {
+        position: static;
+        padding: 0.8rem 1rem;
+      }
+      .icerik-kapsayici { padding: 0.9rem 0.85rem 2rem; }
+      .dashboard-iki-sutun { grid-template-columns: 1fr; }
+      .filtre-satiri .form-kontrol { width: 100%; }
+    }
+
+    /* A4 Resmi Yazdırma Kuralları */
+    @media print {
+      body { background: #ffffff !important; display: block !important; }
+      .sidebar, .ust-bar, .yazdirma-gizle, .toast-kutu { display: none !important; }
+      .ana-alan { margin-left: 0 !important; }
+      .icerik-kapsayici { padding: 0 !important; max-width: 100% !important; }
+      .kart { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .a4-kagit {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 8mm 10mm !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SOL MENÜ / MOBİL YATAY SEKME ÇUBUĞU -->
+  <aside class="sidebar">
+    <div class="sidebar-marka">
+      <div>
+        <div class="sidebar-kurum">ORMAN GENEL MÜDÜRLÜĞÜ</div>
+        <div class="sidebar-baslik">🌲 Tarakçı Depo ERP</div>
+        <div class="sidebar-alt">Ayancık Orman İşletme Müdürlüğü</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="ana-nav">
+      <div class="nav-grup-baslik">Depo Modülleri</div>
+      <button type="button" class="nav-btn aktif" data-hedef="modul-genel">
+        <span class="nav-ikon">📊</span><span>Genel Bakış</span>
+      </button>
+      <button type="button" class="nav-btn" data-hedef="modul-giris">
+        <span class="nav-ikon">🚛</span><span>Depo Giriş</span>
+      </button>
+      <button type="button" class="nav-btn" data-hedef="modul-istif">
+        <span class="nav-ikon">🪵</span><span>İstif & İhale</span>
+      </button>
+      <button type="button" class="nav-btn" data-hedef="modul-tefrik">
+        <span class="nav-ikon">⚖️</span><span>Tefrik</span>
+      </button>
+      <button type="button" class="nav-btn" data-hedef="modul-mutabakat">
+        <span class="nav-ikon">📄</span><span>Mutabakat</span>
+      </button>
+      <button type="button" class="nav-btn" data-hedef="modul-bulut">
+        <span class="nav-ikon">☁️</span><span>Excel & Bulut</span>
+      </button>
+    </nav>
+    <div class="sidebar-altbilgi">
+      <strong id="sb-depo-sefi">Özkan KANBUR</strong>
+      <div id="sb-depo-unvan">Orman Endüstri Mühendisi / Depo Şefi</div>
+      <div style="margin-top:4px; opacity:0.8; font-size:0.7rem;">Türk Mühendisliğinin Dijital Gücü</div>
+    </div>
+  </aside>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="ana-alan">
+    <header class="ust-bar">
+      <div class="sayfa-baslik-alani">
+        <h1 id="ust-sayfa-baslik">Genel Bakış & Depo Durum Özeti</h1>
+        <p id="ust-sayfa-alt">Tarakçı ve Kömürgölü depoları anlık stok, ihale, parsel ve şeflik mutabakat göstergeleri</p>
+      </div>
+      <div class="ust-aksiyonlar">
+        <button type="button" id="bulut-durum-hap" class="bulut-durum-hap yerel" data-git="modul-bulut">
+          ⚪ Yerel Mod
+        </button>
+        <button type="button" class="btn btn-basari" data-git="modul-bulut">📥 Excel Yükle</button>
+        <button type="button" class="btn btn-ana" data-git="modul-giris">+ Yeni Pusula</button>
+      </div>
+    </header>
+
+    <div class="icerik-kapsayici">
+      <!-- ====================================================================
+           MODÜL 01: GENEL BAKIŞ & ÖZET
+           ==================================================================== -->
+      <div id="modul-genel" class="modul-bolum aktif">
+        <section id="kpi-alani" class="kpi-izgara"></section>
+
+        <div class="dashboard-iki-sutun">
+          <section class="kart">
+            <div class="kart-baslik">
+              <h2>🌲 Ağaç Cinsine Göre Mevcut Stok (m³)</h2>
+              <span class="rozet rozet-yesil" id="toplam-stok-rozet">0,000 m³</span>
+            </div>
+            <div id="agac-dagilim-alani" class="cubuk-liste"></div>
+          </section>
+
+          <section class="kart">
+            <div class="kart-baslik">
+              <h2>📍 Depo İçi Parsel / Yol Yoğunluğu</h2>
+              <span class="rozet rozet-mavi">pby / payol / pc yol</span>
+            </div>
+            <div id="parsel-dagilim-alani" class="cubuk-liste"></div>
+          </section>
+        </div>
+
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>📋 Şeflik Bazlı Mutabakat ve Giriş Durumu</h2>
+            <button type="button" class="btn btn-ikincil btn-kucuk" data-git="modul-giris">Tüm Pusulaları Gör →</button>
+          </div>
+          <div class="tablo-sarici">
+            <table>
+              <thead>
+                <tr>
+                  <th>Orman İşletme Şefliği</th>
+                  <th>Orman Muhafaza Memuru</th>
+                  <th class="sayi">Toplam Pusula</th>
+                  <th class="sayi">Yapılan</th>
+                  <th class="sayi">Bekleyen</th>
+                  <th class="sayi">Toplam Hacim (m³)</th>
+                  <th>Mutabakat Oranı</th>
+                </tr>
+              </thead>
+              <tbody id="seflik-ozet-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           MODÜL 02: DEPO GİRİŞ KAYITLARI (SEVK PUSULASI)
+           ==================================================================== -->
+      <div id="modul-giris" class="modul-bolum">
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>➕ Yeni Sevk Pusulası (Depo Giriş) Kaydı</h2>
+            <span class="rozet rozet-mavi">Ster girilirse m³ otomatik önerilir</span>
+          </div>
+
+          <form id="giris-formu">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="f-tarih">Pusula Tarihi</label>
+                <input type="date" id="f-tarih" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="f-cilt">Cilt No</label>
+                <input type="text" id="f-cilt" class="form-kontrol" placeholder="Örn: Cilt 42" required />
+              </div>
+              <div class="form-grup">
+                <label for="f-pusula">Pusula No</label>
+                <input type="text" id="f-pusula" class="form-kontrol" placeholder="Örn: 1048" required />
+              </div>
+              <div class="form-grup">
+                <label for="f-seflik">İlgili Şeflik</label>
+                <select id="f-seflik" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="f-bolme">Bölme No</label>
+                <input type="text" id="f-bolme" class="form-kontrol" placeholder="Örn: 114" required />
+              </div>
+              <div class="form-grup">
+                <label for="f-agac">Ağaç Cinsi</label>
+                <select id="f-agac" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="f-urun">Ürün Cinsi / Nev'i</label>
+                <select id="f-urun" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="f-adet">Adet</label>
+                <input type="number" id="f-adet" class="form-kontrol" min="0" value="0" />
+              </div>
+              <div class="form-grup">
+                <label for="f-ster">Ster (Opsiyonel)</label>
+                <input type="number" id="f-ster" class="form-kontrol" min="0" step="0.01" value="0" />
+              </div>
+              <div class="form-grup">
+                <label for="f-m3">Miktar (m³)</label>
+                <input type="number" id="f-m3" class="form-kontrol" min="0.001" step="0.001" required />
+              </div>
+              <div class="form-grup">
+                <label for="f-nakliyatci">Nakliyatı Yapan Koop. / Şahıs</label>
+                <input type="text" id="f-nakliyatci" class="form-kontrol" placeholder="Örn: S.S. Çangal Koop." required />
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="submit" class="btn btn-ana" style="height: 38px;">Kaydı Depoya Ekle</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>📋 Sevk Pusulası Giriş Listesi</h2>
+            <div class="filtre-satiri">
+              <input type="text" id="arama-kutusu" class="form-kontrol" placeholder="Cilt, pusula, bölme ara..." />
+              <select id="filtre-seflik" class="form-kontrol">
+                <option value="">Tüm Şeflikler</option>
+              </select>
+              <select id="filtre-durum" class="form-kontrol">
+                <option value="">Tüm Durumlar</option>
+                <option value="YAPILMADI">YAPILMADI (Bekleyen)</option>
+                <option value="YAPILDI">YAPILDI (Onaylı)</option>
+              </select>
+              <button type="button" id="btn-csv-indir" class="btn btn-ikincil">📤 CSV İndir</button>
+            </div>
+          </div>
+
+          <div class="tablo-sarici">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Cilt / Pusula</th>
+                  <th>Şeflik</th>
+                  <th>Bölme</th>
+                  <th>Ağaç & Ürün Nev'i</th>
+                  <th class="sayi">Adet</th>
+                  <th class="sayi">Ster</th>
+                  <th class="sayi">Hacim (m³)</th>
+                  <th>Nakliyatçı</th>
+                  <th>Mutabakat</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="giris-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5">FİLTRELENEN KAYITLAR TOPLAMI (<span id="toplam-kayit-sayisi">0</span> Pusula)</td>
+                  <td class="sayi" id="alt-toplam-adet">0</td>
+                  <td class="sayi" id="alt-toplam-ster">0,00</td>
+                  <td class="sayi" id="alt-toplam-m3">0,000</td>
+                  <td colspan="3"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           MODÜL 03: İSTİF, PARTİ & İHALE TAKİBİ
+           ==================================================================== -->
+      <div id="modul-istif" class="modul-bolum">
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>➕ Yeni İstif & Parti Kaydı Oluştur</h2>
+            <span class="rozet rozet-yesil">J-... / P-... Kodlama & Parsel Yerleşimi</span>
+          </div>
+
+          <form id="istif-formu">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="i-istif">İstif No</label>
+                <input type="text" id="i-istif" class="form-kontrol" placeholder="Örn: J2026-006" required />
+              </div>
+              <div class="form-grup">
+                <label for="i-parti">Parti No</label>
+                <input type="text" id="i-parti" class="form-kontrol" placeholder="Örn: P-106" required />
+              </div>
+              <div class="form-grup">
+                <label for="i-seflik">Şeflik</label>
+                <select id="i-seflik" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="i-agac">Ağaç Cinsi</label>
+                <select id="i-agac" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="i-urun">Ürün Cinsi / Sınıfı</label>
+                <select id="i-urun" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="i-adet">Adet</label>
+                <input type="number" id="i-adet" class="form-kontrol" min="0" value="0" />
+              </div>
+              <div class="form-grup">
+                <label for="i-m3">Hacim (m³)</label>
+                <input type="number" id="i-m3" class="form-kontrol" min="0.001" step="0.001" required />
+              </div>
+              <div class="form-grup">
+                <label for="i-parsel">Depo İçi Parsel / Yol</label>
+                <select id="i-parsel" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="i-ihale-tarih">İhale Tarihi (Varsa)</label>
+                <input type="date" id="i-ihale-tarih" class="form-kontrol" />
+              </div>
+              <div class="form-grup">
+                <label for="i-durum">Başlangıç Durumu</label>
+                <select id="i-durum" class="form-kontrol">
+                  <option value="STOKTA">STOKTA</option>
+                  <option value="İHALE">İHALE</option>
+                  <option value="EVET GİTTİ">EVET GİTTİ</option>
+                  <option value="EVET TAM">EVET TAM</option>
+                </select>
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="submit" class="btn btn-ana" style="height: 38px;">İstifi Kaydet</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>🪵 Depo İstif ve İhale Sevkiyat Tablosu</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <div class="durum-sekmeler" id="durum-sekmeler">
+                <button type="button" class="sekme-btn aktif" data-durum="">Tümü</button>
+                <button type="button" class="sekme-btn" data-durum="STOKTA">STOKTA</button>
+                <button type="button" class="sekme-btn" data-durum="İHALE">İHALE</button>
+                <button type="button" class="sekme-btn" data-durum="EVET GİTTİ">EVET GİTTİ</button>
+                <button type="button" class="sekme-btn" data-durum="EVET TAM">EVET TAM</button>
+              </div>
+              <button type="button" id="btn-istif-csv" class="btn btn-ikincil btn-kucuk">📥 CSV</button>
+            </div>
+          </div>
+
+          <div class="tablo-sarici">
+            <table>
+              <thead>
+                <tr>
+                  <th>İstif / Parti</th>
+                  <th>Şeflik</th>
+                  <th>Ağaç Cinsi & Ürün Sınıfı</th>
+                  <th>Parsel / Yol Konumu</th>
+                  <th class="sayi">Adet</th>
+                  <th class="sayi">Hacim (m³)</th>
+                  <th>İhale Tarihi</th>
+                  <th>Statü</th>
+                  <th>Aşama İlerlet & Sil</th>
+                </tr>
+              </thead>
+              <tbody id="istif-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">SEÇİLİ İSTİFLER TOPLAMI (<span id="istif-sayisi">0</span> İstif)</td>
+                  <td class="sayi" id="istif-toplam-adet">0</td>
+                  <td class="sayi" id="istif-toplam-m3">0,000</td>
+                  <td colspan="3"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           MODÜL 04: TEFRİK & DÖNÜŞÜM İŞLEMLERİ
+           ==================================================================== -->
+      <div id="modul-tefrik" class="modul-bolum">
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>⚖️ Yeni Tefrik (Tür / Çeşit Dönüşüm) Kaydı</h2>
+            <span id="canli-denge-rozet" class="rozet rozet-yesil">Giriş = Çıkış Dengeli (0,000 m³)</span>
+          </div>
+
+          <form id="tefrik-formu">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="t-tarih">Tefrik Tarihi</label>
+                <input type="date" id="t-tarih" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="t-no">Tefrik Tutanak No</label>
+                <input type="text" id="t-no" class="form-kontrol" placeholder="Örn: TFK-2026/03" required />
+              </div>
+              <div class="form-grup">
+                <label for="t-seflik">Şeflik</label>
+                <select id="t-seflik" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="t-agac">Ağaç Cinsi</label>
+                <select id="t-agac" class="form-kontrol" required></select>
+              </div>
+              <div class="form-grup">
+                <label for="t-kaynak">Tefrike Giren Emval</label>
+                <select id="t-kaynak" class="form-kontrol">
+                  <option value="Kağıtlık Odun">Kağıtlık Odun</option>
+                  <option value="Sanayi Odunu">Sanayi Odunu</option>
+                  <option value="III. Sınıf Normal Boy Tomruk">III. Sınıf Normal Boy Tomruk</option>
+                </select>
+              </div>
+              <div class="form-grup">
+                <label for="t-giren">Tefrike Giren (m³)</label>
+                <input type="number" id="t-giren" class="form-kontrol denge-input" min="0.001" step="0.001" value="10.000" required />
+              </div>
+              <div class="form-grup">
+                <label for="t-tomruk">Ayrılan Tomruk (m³)</label>
+                <input type="number" id="t-tomruk" class="form-kontrol denge-input" min="0" step="0.001" value="4.000" />
+              </div>
+              <div class="form-grup">
+                <label for="t-maden">Ayrılan Maden Direği (m³)</label>
+                <input type="number" id="t-maden" class="form-kontrol denge-input" min="0" step="0.001" value="1.500" />
+              </div>
+              <div class="form-grup">
+                <label for="t-kalan">Kalan Kağıtlık / Sanayi (m³)</label>
+                <input type="number" id="t-kalan" class="form-kontrol denge-input" min="0" step="0.001" value="4.500" />
+              </div>
+              <div class="form-grup">
+                <label for="t-aciklama">Açıklama / Gerekçe</label>
+                <input type="text" id="t-aciklama" class="form-kontrol" placeholder="Boylama ve sınıflandırma notu..." />
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="submit" class="btn btn-ana" style="height: 38px;">Tefrik Kaydını Onayla</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>📑 Tefrik Giriş ve Ölçü Dönüşüm Cetveli</h2>
+            <button type="button" id="btn-tefrik-csv" class="btn btn-ikincil btn-kucuk">📥 CSV İndir</button>
+          </div>
+
+          <div class="tablo-sarici">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Tutanak No</th>
+                  <th>Şeflik / Ağaç</th>
+                  <th>Kaynak Emval</th>
+                  <th class="sayi">Giren (m³)</th>
+                  <th class="sayi">Tomruk (m³)</th>
+                  <th class="sayi">Maden Dir. (m³)</th>
+                  <th class="sayi">Kalan Kağıtlık (m³)</th>
+                  <th>Denge</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="tefrik-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">GENEL TEFRİK TOPLAMLARI</td>
+                  <td class="sayi" id="top-giren">0,000</td>
+                  <td class="sayi" id="top-tomruk">0,000</td>
+                  <td class="sayi" id="top-maden">0,000</td>
+                  <td class="sayi" id="top-kalan">0,000</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           MODÜL 05: MUTABAKAT VE TAŞIMA ALINDI TUTANAĞI
+           ==================================================================== -->
+      <div id="modul-mutabakat" class="modul-bolum">
+        <section class="kart yazdirma-gizle">
+          <div class="kart-baslik">
+            <h2>⚙️ Tutanak Parametreleri (Canlı SUMIFS & TEXTJOIN Motoru)</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" id="btn-onayla-ve-yazdir" class="btn btn-basari">✓ Mutabakatı Onayla & A4 Yazdır</button>
+              <button type="button" id="btn-sadece-yazdir" class="btn btn-ana">🖨️ Sadece A4 Yazdır</button>
+            </div>
+          </div>
+
+          <div class="form-izgara">
+            <div class="form-grup">
+              <label for="m-seflik">Orman İşletme Şefliği</label>
+              <select id="m-seflik" class="form-kontrol"></select>
+            </div>
+            <div class="form-grup">
+              <label for="m-baslangic">Başlangıç Tarihi</label>
+              <input type="date" id="m-baslangic" class="form-kontrol" />
+            </div>
+            <div class="form-grup">
+              <label for="m-bitis">Bitiş Tarihi</label>
+              <input type="date" id="m-bitis" class="form-kontrol" />
+            </div>
+            <div class="form-grup">
+              <label for="m-kapsam">Kapsam Filtresi</label>
+              <select id="m-kapsam" class="form-kontrol">
+                <option value="bekleyen">Sadece Mutabakatı YAPILMAYANLAR</option>
+                <option value="tumu">Tarih Aralığındaki Tüm Pusulalar</option>
+              </select>
+            </div>
+            <div class="form-grup">
+              <label for="m-memur">İlgili Şeflik / Ölçü Kesim Memuru</label>
+              <input type="text" id="m-memur" class="form-kontrol" />
+            </div>
+            <div class="form-grup">
+              <label for="m-tutanak-tarih">Tutanak Düzenleme Tarihi</label>
+              <input type="date" id="m-tutanak-tarih" class="form-kontrol" />
+            </div>
+          </div>
+        </section>
+
+        <div class="a4-sarici">
+          <section class="a4-kagit" id="a4-tutanak">
+            <div class="resmi-baslik">
+              <div>T.C.</div>
+              <div>TARIM VE ORMAN BAKANLIĞI</div>
+              <div>ORMAN GENEL MÜDÜRLÜĞÜ</div>
+              <div id="t-bolge">KASTAMONU ORMAN BÖLGE MÜDÜRLÜĞÜ</div>
+              <div id="t-isletme">AYANCIK ORMAN İŞLETME MÜDÜRLÜĞÜ</div>
+              <div class="tutanak-ana-ad">ORMAN EMVALİ MUTABAKAT VE TAŞIMA ALINDI TUTANAĞI</div>
+            </div>
+
+            <div class="resmi-ust-bilgi">
+              <div><strong>Teslim Alan Depo:</strong> <span id="t-depo">TARAKÇI ORMAN EMVALİ SON DEPOSU</span></div>
+              <div><strong>Düzenleme Tarihi:</strong> <span id="t-tarih-metin">-</span></div>
+              <div><strong>Teslim Eden Şeflik:</strong> <span id="t-seflik-metin">-</span> Orman İşletme Şefliği</div>
+              <div><strong>Dönem Aralığı:</strong> <span id="t-donem-metin">-</span></div>
+            </div>
+
+            <div class="pusula-kutusu">
+              <strong>Birleştirilmiş Sevk Pusulası Cilt ve Numaraları (TEXTJOIN):</strong>
+              <div id="t-pusula-listesi" class="pusula-icerik">-</div>
+            </div>
+
+            <table class="resmi-tablo">
+              <thead>
+                <tr>
+                  <th style="width:42px;">S.No</th>
+                  <th>Ağaç Cinsi</th>
+                  <th>Emvalin Cinsi / Nev'i</th>
+                  <th class="sayi">Pusula Sayısı</th>
+                  <th class="sayi">Adet</th>
+                  <th class="sayi">Ster</th>
+                  <th class="sayi">Hacim (m³)</th>
+                </tr>
+              </thead>
+              <tbody id="t-tablo-govde"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" style="text-align:right;">GENEL TOPLAM</td>
+                  <td class="sayi" id="t-top-pusula">0</td>
+                  <td class="sayi" id="t-top-adet">0</td>
+                  <td class="sayi" id="t-top-ster">0,00</td>
+                  <td class="sayi" id="t-top-m3">0,000</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <p class="resmi-beyan">
+              Yukarıda cilt ve sevk pusulası numaraları, ağaç cinsi, emval nev'i, adet, ster ve metreküp miktarları yazılı
+              orman emvalleri, <strong id="t-seflik-beyan">-</strong> Orman İşletme Şefliği rampalarından nakledilerek
+              <strong id="t-depo-beyan">TARAKÇI ORMAN EMVALİ SON DEPOSU</strong> stok kayıtlarına eksiksiz olarak alınmış
+              ve karşılıklı mutabakat sağlanmıştır. İşbu tutanak 2 (iki) nüsha olarak tanzim ve imza altına alınmıştır.
+            </p>
+
+            <div class="imza-bloklari">
+              <div>
+                <div class="imza-rol">TESLİM EDEN / ÖLÇÜ KESİM MEMURU</div>
+                <div class="imza-seflik" id="t-imza-seflik">- Orman İşletme Şefliği</div>
+                <div class="imza-ad" id="t-imza-memur">-</div>
+                <div class="imza-unvan">Orman Muhafaza Memuru</div>
+                <div class="imza-cizgi">İmza</div>
+              </div>
+
+              <div>
+                <div class="imza-rol">TESLİM ALAN / DEPO MEMURU - ŞEFİ</div>
+                <div class="imza-seflik">Tarakçı Orman Emvali Son Deposu</div>
+                <div class="imza-ad" id="t-imza-depo-sefi">Özkan KANBUR</div>
+                <div class="imza-unvan" id="t-imza-depo-unvan">Orman Endüstri Mühendisi / Depo Şefi</div>
+                <div class="imza-cizgi">İmza</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           MODÜL 06: EXCEL (.XLSX/.XLSM) YÜKLEME, FIREBASE BULUT & PARAMETRELER
+           ==================================================================== -->
+      <div id="modul-bulut" class="modul-bolum">
+        <!-- 1. EXCEL YÜKLEME MERKEZİ -->
+        <section class="kart vurgu-kart">
+          <div class="kart-baslik">
+            <h2>📥 Excel Dosyasından (.xlsx / .xlsm) Veri Çekme</h2>
+            <button type="button" id="btn-ornek-excel" class="btn btn-ikincil btn-kucuk">📄 Örnek Excel Şablonu (.xlsx)</button>
+          </div>
+
+          <p style="font-size:0.85rem; color:var(--metin-ikincil); margin-bottom:0.9rem;">
+            Telefonunuzdaki veya bilgisayarınızdaki <strong>Depo Takip Excel</strong> dosyasını seçin. Sistem sayfa adlarını ve sütun başlıklarını
+            (<em>Tarih, Cilt, Pusula, Şeflik, Bölme, Ağaç Cinsi, Ürün, Adet, Ster, m³, İstif No, Parti No, Parsel</em>) otomatik tanıyıp önizlemeye çıkarır.
+          </p>
+
+          <div class="excel-yukleme-alani">
+            <input type="file" id="excel-dosya-input" accept=".xlsx,.xlsm,.xls" class="form-kontrol" />
+          </div>
+
+          <div id="excel-eslestirme-paneli" class="eslestirme-kutusu" style="display:none; margin-top:1rem;">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="xls-sekme-sec">Okunacak Excel Sekmesi (Sheet)</label>
+                <select id="xls-sekme-sec" class="form-kontrol"></select>
+              </div>
+              <div class="form-grup">
+                <label for="xls-modul-sec">Aktarılacak ERP Modülü</label>
+                <select id="xls-modul-sec" class="form-kontrol">
+                  <option value="giris">Depo Giriş Kayıtları (Sevk Pusulası)</option>
+                  <option value="istif">İstif, Parti & İhale Takibi</option>
+                  <option value="tefrik">Tefrik & Tür Dönüşüm Cetveli</option>
+                </select>
+              </div>
+              <div class="form-grup">
+                <label for="xls-mod-sec">Aktarım Yöntemi</label>
+                <select id="xls-mod-sec" class="form-kontrol">
+                  <option value="ekle">Mevcut Kayıtların Üzerine Ekle</option>
+                  <option value="degistir">Mevcut Modül Verisini Temizle ve Yeni Excel'i Yaz</option>
+                </select>
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="button" id="btn-excel-aktar" class="btn btn-basari" style="height:38px;">
+                  ✓ Verileri Sisteme Aktar
+                </button>
+              </div>
+            </div>
+
+            <div id="xls-ozet-bilgi" style="margin: 0.85rem 0; font-size:0.85rem; font-weight:600; color:var(--ogm-koyu);"></div>
+
+            <div class="tablo-sarici">
+              <table>
+                <thead id="xls-onizleme-thead"></thead>
+                <tbody id="xls-onizleme-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. FIREBASE REALTIME DATABASE CANLI SENKRONİZASYON -->
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>☁️ Firebase Canlı Bulut Senkronizasyonu</h2>
+            <span class="rozet rozet-mavi">Ofis PC ↔ Saha Telefonu Canlı Eşitleme</span>
+          </div>
+
+          <p style="font-size:0.84rem; color:var(--metin-ikincil); margin-bottom:0.9rem;">
+            Firebase Realtime Database URL'nizi tanımladığınızda yüklediğiniz Excel verileri ve girdiğiniz pusulalar
+            anında buluta yazılır; hem ofis bilgisayarınızdan hem saha telefonunuzdan canlı olarak çekilir.
+          </p>
+
+          <form id="firebase-formu">
+            <div class="form-izgara">
+              <div class="form-grup" style="grid-column: span 2;">
+                <label for="fb-url">Firebase Realtime Database URL</label>
+                <input type="url" id="fb-url" class="form-kontrol" placeholder="https://proje-adiniz-default-rtdb.firebaseio.com" />
+              </div>
+              <div class="form-grup">
+                <label for="fb-dugum">Veritabanı Kök Yolu</label>
+                <input type="text" id="fb-dugum" class="form-kontrol" value="tarakci_erp" />
+              </div>
+              <div class="form-grup">
+                <label for="fb-auth">Database Secret / Token (Opsiyonel)</label>
+                <input type="password" id="fb-auth" class="form-kontrol" placeholder="Kurallar açıksa boş bırakın" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.85rem;">
+              <button type="button" id="btn-fb-test" class="btn btn-ikincil">🔌 Bağlantıyı Test Et</button>
+              <button type="submit" class="btn btn-ana">☁️ Bulut Senkronizasyonu Başlat</button>
+              <button type="button" id="btn-fb-simdi-gonder" class="btn btn-basari">⬆️ Buluta Gönder</button>
+              <button type="button" id="btn-fb-simdi-cek" class="btn btn-ikincil">⬇️ Buluttan Çek</button>
+              <button type="button" id="btn-fb-kapat" class="btn btn-tehlike">Bulutu Kapat</button>
+            </div>
+            <div id="fb-test-sonuc" style="margin-top:0.65rem; font-size:0.84rem; font-weight:600;"></div>
+          </form>
+        </section>
+
+        <!-- 3. GOOGLE DRIVE -> FIREBASE APPS SCRIPT KODU -->
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>🔗 Google Drive Otomatik Excel Köprüsü (Google Apps Script)</h2>
+            <button type="button" id="btn-gas-kopyala" class="btn btn-ikincil btn-kucuk">📋 Kodu Kopyala</button>
+          </div>
+          <p style="font-size:0.83rem; color:var(--metin-ikincil); margin-bottom:0.65rem;">
+            Excel dosyasını doğrudan Google Drive klasörüne atarak Firebase'e otomatik aktarmak isterseniz, aşağıdaki kodu <code>script.google.com</code> projenize yapıştırıp Drive API servisini ekleyin:
+          </p>
+          <textarea id="gas-kod-alani" class="kod-kutusu" readonly></textarea>
+        </section>
+
+        <!-- 4. KURUM & YETKİLİ BİLGİLERİ -->
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>🏛️ Kurum ve Depo Yetkilisi Bilgileri</h2>
+          </div>
+          <form id="kurum-formu">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="k-bolge">Orman Bölge Müdürlüğü</label>
+                <input type="text" id="k-bolge" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="k-isletme">Orman İşletme Müdürlüğü</label>
+                <input type="text" id="k-isletme" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="k-depo">Depo Adı</label>
+                <input type="text" id="k-depo" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="k-sef">Depo Şefi / Yetkilisi</label>
+                <input type="text" id="k-sef" class="form-kontrol" required />
+              </div>
+              <div class="form-grup">
+                <label for="k-unvan">Unvan</label>
+                <input type="text" id="k-unvan" class="form-kontrol" required />
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="submit" class="btn btn-basari" style="height: 38px;">Bilgileri Güncelle</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 5. ŞEFLİK VE MEMUR TANIMLARI -->
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>👮 Bağlı Şeflikler ve Orman Muhafaza Memurları</h2>
+          </div>
+
+          <form id="seflik-ekle-form" style="margin-bottom: 1rem;">
+            <div class="form-izgara">
+              <div class="form-grup">
+                <label for="s-ad">Şeflik Adı</label>
+                <input type="text" id="s-ad" class="form-kontrol" placeholder="Örn: Dıranaz" required />
+              </div>
+              <div class="form-grup">
+                <label for="s-memur">Orman Muhafaza Memuru</label>
+                <input type="text" id="s-memur" class="form-kontrol" placeholder="Adı Soyadı" required />
+              </div>
+              <div class="form-grup">
+                <label for="s-bolge">Rampa / Bölge</label>
+                <input type="text" id="s-bolge" class="form-kontrol" placeholder="Rampa adı" />
+              </div>
+              <div class="form-grup" style="justify-content: flex-end;">
+                <button type="submit" class="btn btn-ana" style="height: 38px;">+ Şeflik Ekle</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="tablo-sarici">
+            <table>
+              <thead>
+                <tr>
+                  <th>Şeflik Adı</th>
+                  <th>Görevli Orman Muhafaza Memuru</th>
+                  <th>Rampa / Bölge</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="seflik-param-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. JSON YEDEK & SIFIRLAMA -->
+        <section class="kart">
+          <div class="kart-baslik">
+            <h2>💾 JSON Yedekleme & Sıfırlama</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" id="btn-json-yedek" class="btn btn-ana btn-kucuk">💾 JSON Yedek İndir</button>
+              <button type="button" id="btn-fabrika-sifirla" class="btn btn-tehlike btn-kucuk">↺ Demo Verilere Dön</button>
+            </div>
+          </div>
+          <div class="yedek-kutu">
+            <p style="font-size:0.84rem; color:var(--metin-ikincil); margin-bottom:0.65rem;">
+              Daha önce aldığınız <code>.json</code> yedek dosyasını seçerek tüm kayıtları geri yükleyebilirsiniz:
+            </p>
+            <input type="file" id="json-dosya-input" accept=".json" class="form-kontrol" />
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-bildirim" class="toast-kutu"></div>
+
+  <script>
+    /* ========================================================================
+       1. FIREBASE REALTIME DATABASE CANLI SENKRONİZASYON MOTORU
+       ======================================================================== */
+    const TarakciBulut = (function () {
+      const AYAR_KEY = "tarakci_bulut_ayarlari_v1";
+      let periyodikZamanlayici = null;
+      let sonGonderimZamani = 0;
+
+      function ayarOku() {
+        try {
+          const ham = localStorage.getItem(AYAR_KEY);
+          if (!ham) return { aktif: false, firebaseUrl: "", authSecret: "", dugumYolu: "tarakci_erp" };
+          return JSON.parse(ham);
+        } catch (e) {
+          return { aktif: false, firebaseUrl: "", authSecret: "", dugumYolu: "tarakci_erp" };
+        }
+      }
+
+      function ayarKaydet(yeniAyar) {
+        const temiz = {
+          aktif: Boolean(yeniAyar.aktif && yeniAyar.firebaseUrl),
+          firebaseUrl: String(yeniAyar.firebaseUrl || "").trim().replace(/\/$/, ""),
+          authSecret: String(yeniAyar.authSecret || "").trim(),
+          dugumYolu: String(yeniAyar.dugumYolu || "tarakci_erp").trim().replace(/^\/|\/$/g, "")
+        };
+        localStorage.setItem(AYAR_KEY, JSON.stringify(temiz));
+        durumGuncelleUI(temiz.aktif ? "baglaniyor" : "yerel", temiz.aktif ? "Buluta bağlanıyor..." : "Yerel Mod");
+        if (temiz.aktif) baslat();
+        else durdur();
+        return temiz;
+      }
+
+      function ucNoktaOlustur(ayar) {
+        const yol = ayar.dugumYolu || "tarakci_erp";
+        const authParam = ayar.authSecret ? `?auth=${encodeURIComponent(ayar.authSecret)}` : "";
+        return `${ayar.firebaseUrl}/${yol}.json${authParam}`;
+      }
+
+      function durumGuncelleUI(durum, metin) {
+        const hap = document.getElementById("bulut-durum-hap");
+        if (!hap) return;
+        hap.className = "bulut-durum-hap";
+        if (durum === "bagli") {
+          hap.classList.add("bagli");
+          hap.innerHTML = `🟢 ${metin}`;
+        } else if (durum === "hata") {
+          hap.classList.add("hata");
+          hap.innerHTML = `🔴 ${metin}`;
+        } else {
+          hap.classList.add("yerel");
+          hap.innerHTML = `⚪ ${metin}`;
+        }
+      }
+
+      async function bulutaGonder(veri) {
+        const ayar = ayarOku();
+        if (!ayar.aktif || !ayar.firebaseUrl) return false;
+        try {
+          sonGonderimZamani = Date.now();
+          const paket = { ...veri, _sonGuncelleme: new Date().toISOString() };
+          const yanit = await fetch(ucNoktaOlustur(ayar), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(paket)
+          });
+          if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+          durumGuncelleUI("bagli", "Bulut Eşitlendi");
+          return true;
+        } catch (err) {
+          durumGuncelleUI("hata", "Bulut Yazma Hatası");
+          return false;
+        }
+      }
+
+      async function buluttanCek(sessiz = true) {
+        const ayar = ayarOku();
+        if (!ayar.aktif || !ayar.firebaseUrl) {
+          durumGuncelleUI("yerel", "Yerel Mod");
+          return null;
+        }
+        try {
+          const yanit = await fetch(ucNoktaOlustur(ayar), { cache: "no-store" });
+          if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+          const uzakVeri = await yanit.json();
+          durumGuncelleUI("bagli", "Firebase Bağlı");
+
+          if (uzakVeri && uzakVeri.girisKayitlari && uzakVeri.istifKayitlari) {
+            const yerelHam = localStorage.getItem("tarakci_son_depo_erp_v1");
+            const uzakStr = JSON.stringify(uzakVeri);
+            if (yerelHam !== uzakStr) {
+              localStorage.setItem("tarakci_son_depo_erp_v1", uzakStr);
+              window.dispatchEvent(new CustomEvent("tarakci:veri-guncellendi"));
+              if (!sessiz) bildirimGoster("Buluttan güncel depo verileri çekildi.");
+            }
+          }
+          return uzakVeri;
+        } catch (err) {
+          durumGuncelleUI("hata", "Bulut Hatası");
+          return null;
+        }
+      }
+
+      async function baglantiTestEt(testAyar) {
+        try {
+          const url = ucNoktaOlustur({
+            firebaseUrl: String(testAyar.firebaseUrl || "").trim().replace(/\/$/, ""),
+            authSecret: String(testAyar.authSecret || "").trim(),
+            dugumYolu: String(testAyar.dugumYolu || "tarakci_erp").trim().replace(/^\/|\/$/g, "")
+          });
+          const yanit = await fetch(url, { cache: "no-store" });
+          if (!yanit.ok) {
+            return { basarili: false, mesaj: `Sunucu yanıtı: HTTP ${yanit.status} (Firebase kurallarını veya URL'yi kontrol edin)` };
+          }
+          const data = await yanit.json();
+          return {
+            basarili: true,
+            mesaj: data ? "Bağlantı başarılı! Bulutta depo verisi mevcut." : "Bağlantı başarılı! Veritabanı boş, ilk kayıtta otomatik dolacak."
+          };
+        } catch (err) {
+          return { basarili: false, mesaj: "Bağlantı kurulamadı: " + err.message };
+        }
+      }
+
+      function baslat() {
+        durdur();
+        const ayar = ayarOku();
+        if (!ayar.aktif || !ayar.firebaseUrl) {
+          durumGuncelleUI("yerel", "Yerel Mod");
+          return;
+        }
+        buluttanCek(true);
+        periyodikZamanlayici = setInterval(() => {
+          if (Date.now() - sonGonderimZamani > 3000) buluttanCek(true);
+        }, 10000);
+      }
+
+      function durdur() {
+        if (periyodikZamanlayici) {
+          clearInterval(periyodikZamanlayici);
+          periyodikZamanlayici = null;
+        }
+      }
+
+      return { ayarOku, ayarKaydet, bulutaGonder, buluttanCek, baglantiTestEt, baslat, durdur };
+    })();
+
+    /* ========================================================================
+       2. MERKEZİ VERİTABANI (localStorage + Bulut Senkron)
+       ======================================================================== */
+    const TarakciDB = (function () {
+      const STORAGE_KEY = "tarakci_son_depo_erp_v1";
+
+      const VARSAYILAN_VERI = {
+        kurumBilgisi: {
+          bolgeMudurlugu: "KASTAMONU ORMAN BÖLGE MÜDÜRLÜĞÜ",
+          isletmeMudurlugu: "AYANCIK ORMAN İŞLETME MÜDÜRLÜĞÜ",
+          depoAdi: "TARAKÇI ORMAN EMVALİ SON DEPOSU",
+          depoSefi: "Özkan KANBUR",
+          unvan: "Orman Endüstri Mühendisi / Depo Şefi",
+          motto: "Türk Mühendisliğinin Dijital Gücü"
+        },
+        seflikler: [
+          { id: "sef-01", ad: "Ayancık", memur: "Kadir Bey", bolge: "Merkez" },
+          { id: "sef-02", ad: "Kömürgölü", memur: "Hasan Yılmaz", bolge: "Kömürgölü Rampa" },
+          { id: "sef-03", ad: "Çangal", memur: "Mehmet Demir", bolge: "Çangal" },
+          { id: "sef-04", ad: "Kumluk", memur: "Ahmet Kaya", bolge: "Kumluk" },
+          { id: "sef-05", ad: "Karadağ", memur: "Mustafa Şahin", bolge: "Karadağ" },
+          { id: "sef-06", ad: "Aktepe", memur: "Ali Çelik", bolge: "Aktepe" },
+          { id: "sef-07", ad: "Akgöl", memur: "İbrahim Arslan", bolge: "Akgöl" },
+          { id: "sef-08", ad: "Göldağ", memur: "Hüseyin Koç", bolge: "Göldağ" },
+          { id: "sef-09", ad: "İnaltı", memur: "Osman Kurt", bolge: "İnaltı" },
+          { id: "sef-10", ad: "Kazköy", memur: "Ramazan Özkan", bolge: "Kazköy" },
+          { id: "sef-11", ad: "Kepez", memur: "Süleyman Aydın", bolge: "Kepez" },
+          { id: "sef-12", ad: "Yemişli", memur: "İsmail Öztürk", bolge: "Yemişli" },
+          { id: "sef-13", ad: "Yenice", memur: "Yusuf Polat", bolge: "Yenice" },
+          { id: "sef-14", ad: "Zindan", memur: "Murat Yıldız", bolge: "Zindan" }
+        ],
+        agacCinsleri: ["Göknar", "Kayın", "Karaçam", "Sarıçam", "Meşe", "Kestane", "Kızılağaç"],
+        urunCesitleri: [
+          "I. Sınıf Normal Boy Tomruk",
+          "II. Sınıf Normal Boy Tomruk",
+          "II. Sınıf Kısa Boy Tomruk",
+          "II. Sınıf Uzun Boy Tomruk",
+          "III. Sınıf Normal Boy Tomruk",
+          "Kağıtlık Odun",
+          "Maden Direği",
+          "Sanayi Odunu",
+          "Lif Yonga Odunu"
+        ],
+        depoParselleri: ["pby", "payol", "pc yol", "pdyol", "kantar yanı", "üst rampa", "kömürgölü-1"],
+        girisKayitlari: [
+          {
+            id: "gir-101", tarih: "2026-02-12", ciltNo: "Cilt 41", pusulaNo: "1024",
+            seflik: "Çangal", bolmeNo: "114", agacCinsi: "Göknar",
+            urunNevi: "II. Sınıf Normal Boy Tomruk", adet: 48, ster: 0, m3: 24.650,
+            nakliyatci: "S.S. Çangal Orman Kalkınma Koop.", mutabakatDurumu: "YAPILDI", mutabakatTarihi: "2026-02-15"
+          },
+          {
+            id: "gir-102", tarih: "2026-02-14", ciltNo: "Cilt 41", pusulaNo: "1025",
+            seflik: "Çangal", bolmeNo: "114", agacCinsi: "Göknar",
+            urunNevi: "Kağıtlık Odun", adet: 0, ster: 32.00, m3: 24.000,
+            nakliyatci: "S.S. Çangal Orman Kalkınma Koop.", mutabakatDurumu: "YAPILMADI", mutabakatTarihi: ""
+          },
+          {
+            id: "gir-103", tarih: "2026-02-16", ciltNo: "Cilt 18", pusulaNo: "412",
+            seflik: "Zindan", bolmeNo: "86", agacCinsi: "Kayın",
+            urunNevi: "I. Sınıf Normal Boy Tomruk", adet: 34, ster: 0, m3: 19.820,
+            nakliyatci: "S.S. Zindan Köyü Koop.", mutabakatDurumu: "YAPILMADI", mutabakatTarihi: ""
+          },
+          {
+            id: "gir-104", tarih: "2026-02-18", ciltNo: "Cilt 18", pusulaNo: "413",
+            seflik: "Zindan", bolmeNo: "87", agacCinsi: "Kayın",
+            urunNevi: "II. Sınıf Kısa Boy Tomruk", adet: 62, ster: 0, m3: 16.410,
+            nakliyatci: "S.S. Zindan Köyü Koop.", mutabakatDurumu: "YAPILMADI", mutabakatTarihi: ""
+          },
+          {
+            id: "gir-105", tarih: "2026-02-19", ciltNo: "Cilt 09", pusulaNo: "208",
+            seflik: "Ayancık", bolmeNo: "42", agacCinsi: "Karaçam",
+            urunNevi: "Maden Direği", adet: 115, ster: 0, m3: 14.280,
+            nakliyatci: "Ahmet Öztürk (Nakliye)", mutabakatDurumu: "YAPILDI", mutabakatTarihi: "2026-02-20"
+          },
+          {
+            id: "gir-106", tarih: "2026-02-21", ciltNo: "Cilt 27", pusulaNo: "719",
+            seflik: "İnaltı", bolmeNo: "63", agacCinsi: "Göknar",
+            urunNevi: "II. Sınıf Uzun Boy Tomruk", adet: 29, ster: 0, m3: 21.140,
+            nakliyatci: "S.S. İnaltı Tarımsal Kalkınma Koop.", mutabakatDurumu: "YAPILMADI", mutabakatTarihi: ""
+          }
+        ],
+        istifKayitlari: [
+          {
+            id: "ist-201", istifNo: "J2026-001", partiNo: "P-101", seflik: "Çangal",
+            agacCinsi: "Göknar", urunNevi: "II. Sınıf Normal Boy Tomruk",
+            adet: 142, m3: 74.350, parselKonum: "pby", ihaleTarihi: "2026-02-23", durum: "İHALE"
+          },
+          {
+            id: "ist-202", istifNo: "J2026-002", partiNo: "P-102", seflik: "Zindan",
+            agacCinsi: "Kayın", urunNevi: "I. Sınıf Normal Boy Tomruk",
+            adet: 88, m3: 51.200, parselKonum: "payol", ihaleTarihi: "", durum: "STOKTA"
+          },
+          {
+            id: "ist-203", istifNo: "J2026-003", partiNo: "P-103", seflik: "İnaltı",
+            agacCinsi: "Göknar", urunNevi: "II. Sınıf Uzun Boy Tomruk",
+            adet: 64, m3: 46.890, parselKonum: "pc yol", ihaleTarihi: "2026-01-26", durum: "EVET GİTTİ"
+          },
+          {
+            id: "ist-204", istifNo: "J2026-004", partiNo: "P-104", seflik: "Ayancık",
+            agacCinsi: "Karaçam", urunNevi: "Maden Direği",
+            adet: 240, m3: 29.750, parselKonum: "kantar yanı", ihaleTarihi: "2025-12-18", durum: "EVET TAM"
+          },
+          {
+            id: "ist-205", istifNo: "J2026-005", partiNo: "P-105", seflik: "Kömürgölü",
+            agacCinsi: "Kayın", urunNevi: "Kağıtlık Odun",
+            adet: 0, m3: 62.400, parselKonum: "kömürgölü-1", ihaleTarihi: "", durum: "STOKTA"
+          }
+        ],
+        tefrikKayitlari: [
+          {
+            id: "tef-301", tarih: "2026-02-17", tutanakNo: "TFK-2026/01", seflik: "Çangal",
+            agacCinsi: "Göknar", kaynakUrun: "Kağıtlık Odun", girenM3: 30.000,
+            cikanTomrukM3: 11.450, cikanMadenDiregiM3: 4.250, kalanKagitlikM3: 14.300,
+            aciklama: "Boylama sonrası 3. sınıf tomruk ve maden direği ayrımı yapıldı."
+          },
+          {
+            id: "tef-302", tarih: "2026-02-20", tutanakNo: "TFK-2026/02", seflik: "Zindan",
+            agacCinsi: "Kayın", kaynakUrun: "Sanayi Odunu", girenM3: 18.500,
+            cikanTomrukM3: 6.800, cikanMadenDiregiM3: 0.000, kalanKagitlikM3: 11.700,
+            aciklama: "Kısa boy tomruk tefriki tamamlandı."
+          }
+        ]
+      };
+
+      function yukle() {
+        try {
+          const ham = localStorage.getItem(STORAGE_KEY);
+          if (!ham) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(VARSAYILAN_VERI));
+            return JSON.parse(JSON.stringify(VARSAYILAN_VERI));
+          }
+          return JSON.parse(ham);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(VARSAYILAN_VERI));
+        }
+      }
+
+      function kaydet(veri, bulutaYolla = true) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(veri));
+        if (bulutaYolla) TarakciBulut.bulutaGonder(veri);
+      }
+
+      function sifirla() {
+        const taze = JSON.parse(JSON.stringify(VARSAYILAN_VERI));
+        kaydet(taze, true);
+        return taze;
+      }
+
+      function benzersizId(onek) {
+        return `${onek}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      }
+
+      return { yukle, kaydet, sifirla, benzersizId };
+    })();
+
+    /* ========================================================================
+       3. HESAPLAMA, MUTABAKAT (SUMIFS/TEXTJOIN) VE TEFRİK DENGE MOTORU
+       ======================================================================== */
+    const TarakciHesap = (function () {
+      function sayiFormat(deger, ondalik = 3) {
+        const num = Number(deger) || 0;
+        return num.toLocaleString("tr-TR", { minimumFractionDigits: ondalik, maximumFractionDigits: ondalik });
+      }
+
+      function tamSayiFormat(deger) {
+        return Math.round(Number(deger) || 0).toLocaleString("tr-TR");
+      }
+
+      function tarihFormat(isoTarih) {
+        if (!isoTarih) return "-";
+        const parca = isoTarih.split("-");
+        if (parca.length !== 3) return isoTarih;
+        return `${parca[2]}.${parca[1]}.${parca[0]}`;
+      }
+
+      function sterToM3(ster, agacCinsi) {
+        const s = Number(ster) || 0;
+        const yaprakli = ["Kayın", "Meşe", "Kestane", "Kızılağaç", "Dişbudak"];
+        const katsayi = yaprakli.includes(agacCinsi) ? 0.70 : 0.75;
+        return Number((s * katsayi).toFixed(3));
+      }
+
+      function mutabakatOzetOlustur(girisKayitlari, filtre) {
+        const suzulen = girisKayitlari.filter((k) => {
+          if (filtre.seflik && k.seflik !== filtre.seflik) return false;
+          if (filtre.baslangic && k.tarih < filtre.baslangic) return false;
+          if (filtre.bitis && k.tarih > filtre.bitis) return false;
+          if (filtre.sadeceYapilmayanlar && k.mutabakatDurumu === "YAPILDI") return false;
+          return true;
+        });
+
+        const pusulaEtiketleri = [];
+        suzulen.forEach((k) => {
+          const etiket = `${k.ciltNo} / ${k.pusulaNo}`;
+          if (!pusulaEtiketleri.includes(etiket)) pusulaEtiketleri.push(etiket);
+        });
+
+        const gruplar = {};
+        let toplamAdet = 0, toplamSter = 0, toplamM3 = 0;
+
+        suzulen.forEach((k) => {
+          const anahtar = `${k.agacCinsi}|||${k.urunNevi}`;
+          if (!gruplar[anahtar]) {
+            gruplar[anahtar] = { agacCinsi: k.agacCinsi, urunNevi: k.urunNevi, pusulaSayisi: 0, adet: 0, ster: 0, m3: 0 };
+          }
+          gruplar[anahtar].pusulaSayisi += 1;
+          gruplar[anahtar].adet += Number(k.adet) || 0;
+          gruplar[anahtar].ster += Number(k.ster) || 0;
+          gruplar[anahtar].m3 += Number(k.m3) || 0;
+
+          toplamAdet += Number(k.adet) || 0;
+          toplamSter += Number(k.ster) || 0;
+          toplamM3 += Number(k.m3) || 0;
+        });
+
+        return {
+          kayitlar: suzulen,
+          pusulaMetni: pusulaEtiketleri.length > 0 ? pusulaEtiketleri.join(", ") : "Kayıt bulunamadı",
+          satirlar: Object.values(gruplar),
+          toplamAdet,
+          toplamSter,
+          toplamM3
+        };
+      }
+
+      function tefrikDengeHesapla(kayit) {
+        const giren = Number(kayit.girenM3) || 0;
+        const cikan =
+          (Number(kayit.cikanTomrukM3) || 0) +
+          (Number(kayit.cikanMadenDiregiM3) || 0) +
+          (Number(kayit.kalanKagitlikM3) || 0);
+        const fark = Number((giren - cikan).toFixed(3));
+        return { giren, cikan: Number(cikan.toFixed(3)), fark, dengeliMi: Math.abs(fark) < 0.001 };
+      }
+
+      return { sayiFormat, tamSayiFormat, tarihFormat, sterToM3, mutabakatOzetOlustur, tefrikDengeHesapla };
+    })();
+
+    /* ========================================================================
+       4. AKILLI EXCEL (.XLSX / .XLSM / .XLS) AKTARIM MOTORU
+       ======================================================================== */
+    const TarakciExcel = (function () {
+      const SHEETJS_CDN = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+      let yuklemeSozu = null;
+
+      function kutuphaneYukle() {
+        if (window.XLSX) return Promise.resolve(window.XLSX);
+        if (yuklemeSozu) return yuklemeSozu;
+        yuklemeSozu = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = SHEETJS_CDN;
+          script.onload = () => resolve(window.XLSX);
+          script.onerror = () => reject(new Error("SheetJS kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edin."));
+          document.head.appendChild(script);
+        });
+        return yuklemeSozu;
+      }
+
+      function metinNorm(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g")
+          .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/[^a-z0-9]/g, "");
+      }
+
+      function sayiCoz(deger) {
+        if (typeof deger === "number") return Number(deger.toFixed(3));
+        if (!deger) return 0;
+        let metin = String(deger).trim();
+        if (metin.includes(",") && metin.includes(".")) metin = metin.replace(/\./g, "").replace(",", ".");
+        else if (metin.includes(",")) metin = metin.replace(",", ".");
+        const n = parseFloat(metin);
+        return isNaN(n) ? 0 : Number(n.toFixed(3));
+      }
+
+      function tarihCoz(deger) {
+        if (!deger) return new Date().toISOString().split("T")[0];
+        if (typeof deger === "number") {
+          const utcGun = Math.floor(deger - 25569);
+          const tarih = new Date(utcGun * 86400 * 1000);
+          if (!isNaN(tarih.getTime())) return tarih.toISOString().split("T")[0];
+        }
+        const metin = String(deger).trim();
+        const trTarih = metin.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+        if (trTarih) return `${trTarih[3]}-${trTarih[2].padStart(2, "0")}-${trTarih[1].padStart(2, "0")}`;
+        if (/^\d{4}-\d{2}-\d{2}/.test(metin)) return metin.slice(0, 10);
+        return new Date().toISOString().split("T")[0];
+      }
+
+      function alanBul(satirObj, adayAnahtarlar) {
+        const anahtarlar = Object.keys(satirObj);
+        for (const aday of adayAnahtarlar) {
+          const tam = anahtarlar.find((k) => k === aday);
+          if (tam && satirObj[tam] !== "") return satirObj[tam];
+        }
+        for (const aday of adayAnahtarlar) {
+          const kismi = anahtarlar.find((k) => k.includes(aday));
+          if (kismi && satirObj[kismi] !== "") return satirObj[kismi];
+        }
+        return "";
+      }
+
+      async function dosyaOku(dosya) {
+        const XLSX = await kutuphaneYukle();
+        const buffer = await dosya.arrayBuffer();
+        return XLSX.read(buffer, { type: "array" });
+      }
+
+      function sekmeSatirlariniCoz(workbook, sekmeAdi, hedefModul) {
+        const XLSX = window.XLSX;
+        const sheet = workbook.Sheets[sekmeAdi];
+        if (!sheet) return [];
+
+        const matris = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+        let baslikSatirIdx = 0;
+        const ipuclari = ["tarih", "pusula", "cilt", "seflik", "agac", "istif", "parti", "m3", "hacim", "giren"];
+
+        let enYuksekSkor = -1;
+        for (let r = 0; r < Math.min(10, matris.length); r++) {
+          const skor = matris[r].reduce((acc, hucre) => {
+            const norm = metinNorm(hucre);
+            return acc + (ipuclari.some((ip) => norm.includes(ip)) ? 1 : 0);
+          }, 0);
+          if (skor > enYuksekSkor) {
+            enYuksekSkor = skor;
+            baslikSatirIdx = r;
+          }
+        }
+
+        const basliklar = (matris[baslikSatirIdx] || []).map((b, i) => metinNorm(b) || `kolon_${i}`);
+        const kayitlar = [];
+
+        for (let r = baslikSatirIdx + 1; r < matris.length; r++) {
+          const satir = matris[r];
+          if (!satir || satir.every((h) => h === "" || h === null)) continue;
+
+          const obj = {};
+          basliklar.forEach((b, i) => { obj[b] = satir[i]; });
+
+          const ilkMetin = String(satir[0] || "").toLowerCase();
+          if (ilkMetin.includes("toplam") || ilkMetin.includes("yekun")) continue;
+
+          if (hedefModul === "giris") {
+            const m3 = sayiCoz(alanBul(obj, ["m3", "hacim", "miktar"]));
+            const pusulaNo = String(alanBul(obj, ["pusulano", "pusula", "sevkpusulasi"]) || "").trim();
+            if (!pusulaNo && m3 <= 0) continue;
+
+            const durumHam = String(alanBul(obj, ["mutabakat", "durum"]) || "").toUpperCase();
+            const yapildiMi = durumHam.includes("YAPILDI") && !durumHam.includes("YAPILMADI");
+
+            kayitlar.push({
+              id: TarakciDB.benzersizId("xls-gir"),
+              tarih: tarihCoz(alanBul(obj, ["tarih", "pusulatarihi"])),
+              ciltNo: String(alanBul(obj, ["ciltno", "cilt"]) || "Cilt -").trim(),
+              pusulaNo: pusulaNo || String(r),
+              seflik: String(alanBul(obj, ["seflik", "isletmesefligi"]) || "Ayancık").trim(),
+              bolmeNo: String(alanBul(obj, ["bolmeno", "bolme"]) || "-").trim(),
+              agacCinsi: String(alanBul(obj, ["agaccinsi", "agac", "tur"]) || "Göknar").trim(),
+              urunNevi: String(alanBul(obj, ["urunnevi", "urun", "emval", "cinsi", "nevi"]) || "II. Sınıf Normal Boy Tomruk").trim(),
+              adet: Math.round(sayiCoz(alanBul(obj, ["adet"]))),
+              ster: sayiCoz(alanBul(obj, ["ster"])),
+              m3,
+              nakliyatci: String(alanBul(obj, ["nakliyatci", "kooperatif", "tasiyici"]) || "-").trim(),
+              mutabakatDurumu: yapildiMi ? "YAPILDI" : "YAPILMADI",
+              mutabakatTarihi: yapildiMi ? tarihCoz(alanBul(obj, ["mutabakattarihi"])) : ""
+            });
+          } else if (hedefModul === "istif") {
+            const istifNo = String(alanBul(obj, ["istifno", "istif"]) || "").trim();
+            const m3 = sayiCoz(alanBul(obj, ["m3", "hacim", "miktar"]));
+            if (!istifNo && m3 <= 0) continue;
+
+            kayitlar.push({
+              id: TarakciDB.benzersizId("xls-ist"),
+              istifNo: istifNo || `IST-${r}`,
+              partiNo: String(alanBul(obj, ["partino", "parti"]) || `P-${r}`).trim(),
+              seflik: String(alanBul(obj, ["seflik"]) || "Ayancık").trim(),
+              agacCinsi: String(alanBul(obj, ["agaccinsi", "agac"]) || "Göknar").trim(),
+              urunNevi: String(alanBul(obj, ["urunnevi", "urun", "emval", "sinif"]) || "II. Sınıf Normal Boy Tomruk").trim(),
+              adet: Math.round(sayiCoz(alanBul(obj, ["adet"]))),
+              m3,
+              parselKonum: String(alanBul(obj, ["parsel", "konum", "yol"]) || "pby").trim(),
+              ihaleTarihi: alanBul(obj, ["ihaletarihi", "ihale"]) ? tarihCoz(alanBul(obj, ["ihaletarihi", "ihale"])) : "",
+              durum: String(alanBul(obj, ["statu", "durum"]) || "STOKTA").trim().toUpperCase()
+            });
+          } else if (hedefModul === "tefrik") {
+            const girenM3 = sayiCoz(alanBul(obj, ["girenm3", "giren"]));
+            if (girenM3 <= 0) continue;
+
+            kayitlar.push({
+              id: TarakciDB.benzersizId("xls-tef"),
+              tarih: tarihCoz(alanBul(obj, ["tarih"])),
+              tutanakNo: String(alanBul(obj, ["tutanakno", "tutanak", "no"]) || `TFK-${r}`).trim(),
+              seflik: String(alanBul(obj, ["seflik"]) || "Ayancık").trim(),
+              agacCinsi: String(alanBul(obj, ["agaccinsi", "agac"]) || "Göknar").trim(),
+              kaynakUrun: String(alanBul(obj, ["kaynak", "emval"]) || "Kağıtlık Odun").trim(),
+              girenM3,
+              cikanTomrukM3: sayiCoz(alanBul(obj, ["tomruk", "cikantomruk"])),
+              cikanMadenDiregiM3: sayiCoz(alanBul(obj, ["maden", "madendiregi"])),
+              kalanKagitlikM3: sayiCoz(alanBul(obj, ["kagitlik", "kalan"])),
+              aciklama: String(alanBul(obj, ["aciklama", "not"]) || "").trim()
+            });
+          }
+        }
+        return kayitlar;
+      }
+
+      async function ornekExcelIndir() {
+        const XLSX = await kutuphaneYukle();
+        const veri = TarakciDB.yukle();
+        const wb = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(veri.girisKayitlari.map((g) => ({
+          "Tarih": g.tarih, "Cilt No": g.ciltNo, "Pusula No": g.pusulaNo, "Şeflik": g.seflik,
+          "Bölme No": g.bolmeNo, "Ağaç Cinsi": g.agacCinsi, "Ürün Nev'i": g.urunNevi,
+          "Adet": g.adet, "Ster": g.ster, "Hacim (m3)": g.m3, "Nakliyatçı": g.nakliyatci,
+          "Mutabakat Durumu": g.mutabakatDurumu
+        }))), "Depo Giris");
+
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(veri.istifKayitlari.map((i) => ({
+          "İstif No": i.istifNo, "Parti No": i.partiNo, "Şeflik": i.seflik,
+          "Ağaç Cinsi": i.agacCinsi, "Ürün Nev'i": i.urunNevi, "Parsel Konum": i.parselKonum,
+          "Adet": i.adet, "Hacim (m3)": i.m3, "İhale Tarihi": i.ihaleTarihi, "Statü": i.durum
+        }))), "Istif Ihale");
+
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(veri.tefrikKayitlari.map((t) => ({
+          "Tarih": t.tarih, "Tutanak No": t.tutanakNo, "Şeflik": t.seflik,
+          "Ağaç Cinsi": t.agacCinsi, "Kaynak Emval": t.kaynakUrun, "Giren (m3)": t.girenM3,
+          "Tomruk (m3)": t.cikanTomrukM3, "Maden Direği (m3)": t.cikanMadenDiregiM3,
+          "Kalan Kağıtlık (m3)": t.kalanKagitlikM3, "Açıklama": t.aciklama
+        }))), "Tefrik");
+
+        XLSX.writeFile(wb, "TARAKCI_DEPO_TAKIP_SABLON.xlsx");
+      }
+
+      return { dosyaOku, sekmeSatirlariniCoz, ornekExcelIndir };
+    })();
+
+    /* ========================================================================
+       5. GENEL YARDIMCILAR (Bildirim & CSV İndirme)
+       ======================================================================== */
+    let toastZamanlayici = null;
+    function bildirimGoster(mesaj) {
+      const el = document.getElementById("toast-bildirim");
+      if (!el) return;
+      el.textContent = mesaj;
+      el.classList.add("goster");
+      clearTimeout(toastZamanlayici);
+      toastZamanlayici = setTimeout(() => el.classList.remove("goster"), 3200);
+    }
+
+    function excelCsvIndir(dosyaAdi, basliklar, satirlar) {
+      const kacis = (deger) => `"${String(deger ?? "").replace(/"/g, '""')}"`;
+      const icerik = [basliklar.map(kacis).join(";"), ...satirlar.map((s) => s.map(kacis).join(";"))].join("
+");
+      const blob = new Blob(["﻿" + icerik], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = dosyaAdi;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      bildirimGoster(`Excel uyumlu CSV indirildi: ${dosyaAdi}`);
+    }
+
+    /* ========================================================================
+       6. TEK SAYFA MODÜL GEÇİŞLERİ VE TÜM EKRANLARIN BAŞLATILMASI
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      const { sayiFormat, tamSayiFormat, tarihFormat, sterToM3, mutabakatOzetOlustur, tefrikDengeHesapla } = TarakciHesap;
+      const bugun = new Date().toISOString().split("T")[0];
+
+      const MODUL_BASLIKLARI = {
+        "modul-genel": ["Genel Bakış & Depo Durum Özeti", "Tarakçı ve Kömürgölü depoları anlık stok, ihale, parsel ve şeflik mutabakat göstergeleri"],
+        "modul-giris": ["Depo Giriş Kayıtları (Sevk Pusulası)", "Orman işletme şefliklerinden gelen emvallerin cilt, pusula, bölme ve mutabakat takibi"],
+        "modul-istif": ["İstif, Parti & İhale Takibi", "Depo içi parsel yerleşimi (pby, payol, pc yol) ve e-satış ihale partileri"],
+        "modul-tefrik": ["Tefrik (Tür / Çeşit Dönüşüm) İşlemleri", "Depo içi boylama ve sınıflandırma tefriklerinin m³ giriş-çıkış eşitlik kontrolü"],
+        "modul-mutabakat": ["Mutabakat ve Taşıma Alındı Tutanağı", "Sevk pusulalarını şeflik bazında otomatik birleştirip A4 resmi tutanak üretme ekranı"],
+        "modul-bulut": ["Excel Yükleme, Bulut Bağlantısı & Parametreler", "Excel (.xlsx/.xlsm) dosyalarından veri çekme, Firebase canlı senkronizasyon ve şeflik tanımları"]
+      };
+
+      function modulAc(hedefId) {
+        document.querySelectorAll(".modul-bolum").forEach((b) => b.classList.remove("aktif"));
+        document.querySelectorAll(".nav-btn").forEach((n) => n.classList.remove("aktif"));
+
+        const bolum = document.getElementById(hedefId);
+        if (bolum) bolum.classList.add("aktif");
+
+        const navBtn = document.querySelector(`.nav-btn[data-hedef="${hedefId}"]`);
+        if (navBtn) navBtn.classList.add("aktif");
+
+        const bilgi = MODUL_BASLIKLARI[hedefId];
+        if (bilgi) {
+          document.getElementById("ust-sayfa-baslik").textContent = bilgi[0];
+          document.getElementById("ust-sayfa-alt").textContent = bilgi[1];
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("ana-nav").addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-btn");
+        if (btn) modulAc(btn.getAttribute("data-hedef"));
+      });
+
+      document.querySelectorAll("[data-git]").forEach((el) => {
+        el.addEventListener("click", () => modulAc(el.getAttribute("data-git")));
+      });
+
+      // Google Apps Script şablon kodunu textarea içine yerleştir
+      document.getElementById("gas-kod-alani").value = `const AYARLAR = {
+  KLASOR_ID: "BURAYA_GOOGLE_DRIVE_KLASOR_ID_YAZIN",
+  FIREBASE_URL: "https://PROJE-ADINIZ-default-rtdb.firebaseio.com",
+  FIREBASE_AUTH: ""
+};
+
+function driveExceldenFirebaseGuncelle() {
+  const klasor = DriveApp.getFolderById(AYARLAR.KLASOR_ID);
+  const dosyalar = klasor.getFiles();
+  let enGuncel = null, enSon = 0;
+  while (dosyalar.hasNext()) {
+    const d = dosyalar.next();
+    const ad = d.getName().toLowerCase();
+    if ((ad.endsWith(".xlsx") || ad.endsWith(".xlsm")) && d.getLastUpdated().getTime() > enSon) {
+      enSon = d.getLastUpdated().getTime();
+      enGuncel = d;
+    }
+  }
+  if (!enGuncel) return;
+  const donusen = Drive.Files.insert({ title: "[GECICI]_" + enGuncel.getName(), mimeType: MimeType.GOOGLE_SHEETS }, enGuncel.getBlob(), { convert: true });
+  const ss = SpreadsheetApp.openById(donusen.id);
+  // Sayfaları okuyup Firebase PUT isteği ile tarakci_erp düğümünü günceller
+  DriveApp.getFileById(donusen.id).setTrashed(true);
+}`;
+
+      document.getElementById("btn-gas-kopyala").addEventListener("click", () => {
+        const kodEl = document.getElementById("gas-kod-alani");
+        kodEl.select();
+        navigator.clipboard?.writeText(kodEl.value);
+        bildirimGoster("Apps Script kodu panoya kopyalandı!");
+      });
+
+      // Seçim kutularını veritabanından dinamik doldur
+      function secimKutulariniDoldur() {
+        const veri = TarakciDB.yukle();
+        document.getElementById("sb-depo-sefi").textContent = veri.kurumBilgisi.depoSefi;
+        document.getElementById("sb-depo-unvan").textContent = veri.kurumBilgisi.unvan;
+
+        const seflikIds = ["f-seflik", "i-seflik", "t-seflik", "m-seflik"];
+        seflikIds.forEach((id) => {
+          const el = document.getElementById(id);
+          const eski = el.value;
+          el.innerHTML = veri.seflikler.map((s) => `<option value="${s.ad}">${s.ad}</option>`).join("");
+          if (eski) el.value = eski;
+        });
+
+        const filtreSef = document.getElementById("filtre-seflik");
+        const eskiFiltre = filtreSef.value;
+        filtreSef.innerHTML = `<option value="">Tüm Şeflikler</option>` + veri.seflikler.map((s) => `<option value="${s.ad}">${s.ad}</option>`).join("");
+        filtreSef.value = eskiFiltre;
+
+        ["f-agac", "i-agac", "t-agac"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.innerHTML = veri.agacCinsleri.map((a) => `<option value="${a}">${a}</option>`).join("");
+        });
+
+        ["f-urun", "i-urun"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.innerHTML = veri.urunCesitleri.map((u) => `<option value="${u}">${u}</option>`).join("");
+        });
+
+        const parselEl = document.getElementById("i-parsel");
+        parselEl.innerHTML = veri.depoParselleri.map((p) => `<option value="${p}">${p}</option>`).join("");
+      }
+
+      // ---------------- MODÜL 01 ÇİZİM ----------------
+      function genelBakisCiz() {
+        const veri = TarakciDB.yukle();
+        const stokta = veri.istifKayitlari.filter((i) => i.durum === "STOKTA");
+        const ihale = veri.istifKayitlari.filter((i) => i.durum === "İHALE");
+        const sevk = veri.istifKayitlari.filter((i) => i.durum === "EVET GİTTİ" || i.durum === "EVET TAM");
+        const bekleyen = veri.girisKayitlari.filter((g) => g.mutabakatDurumu === "YAPILMADI");
+
+        const stokM3 = stokta.reduce((t, i) => t + Number(i.m3 || 0), 0);
+        const ihaleM3 = ihale.reduce((t, i) => t + Number(i.m3 || 0), 0);
+        const sevkM3 = sevk.reduce((t, i) => t + Number(i.m3 || 0), 0);
+        const bekleyenM3 = bekleyen.reduce((t, g) => t + Number(g.m3 || 0), 0);
+
+        document.getElementById("kpi-alani").innerHTML = `
+          <div class="kpi-kart">
+            <div class="kpi-etiket">Depo Mevcut Stok</div>
+            <div class="kpi-deger">${sayiFormat(stokM3)} m³</div>
+            <div class="kpi-alt">${stokta.length} aktif istif satışa hazır</div>
+          </div>
+          <div class="kpi-kart bilgi">
+            <div class="kpi-etiket">İhaledeki Emval</div>
+            <div class="kpi-deger">${sayiFormat(ihaleM3)} m³</div>
+            <div class="kpi-alt">${ihale.length} istif ihale sürecinde</div>
+          </div>
+          <div class="kpi-kart uyari">
+            <div class="kpi-etiket">Mutabakat Bekleyen</div>
+            <div class="kpi-deger">${bekleyen.length} Pusula</div>
+            <div class="kpi-alt">${sayiFormat(bekleyenM3)} m³ onay bekliyor</div>
+          </div>
+          <div class="kpi-kart">
+            <div class="kpi-etiket">Sevk Edilen (Gitti / Tam)</div>
+            <div class="kpi-deger">${sayiFormat(sevkM3)} m³</div>
+            <div class="kpi-alt">${sevk.length} istif çıkış yaptı</div>
+          </div>
+        `;
+
+        const aktifIstifler = veri.istifKayitlari.filter((i) => i.durum === "STOKTA" || i.durum === "İHALE");
+        const toplamAktifM3 = aktifIstifler.reduce((t, i) => t + Number(i.m3 || 0), 0);
+        document.getElementById("toplam-stok-rozet").textContent = `${sayiFormat(toplamAktifM3)} m³`;
+
+        const agacMap = {};
+        aktifIstifler.forEach((i) => { agacMap[i.agacCinsi] = (agacMap[i.agacCinsi] || 0) + Number(i.m3 || 0); });
+        const agacSirali = Object.entries(agacMap).sort((a, b) => b[1] - a[1]);
+        document.getElementById("agac-dagilim-alani").innerHTML = agacSirali.length
+          ? agacSirali.map(([agac, m3]) => {
+              const yuzde = toplamAktifM3 > 0 ? Math.round((m3 / toplamAktifM3) * 100) : 0;
+              return `<div class="cubuk-oge"><div class="cubuk-ust"><span>${agac}</span><span>${sayiFormat(m3)} m³ (%${yuzde})</span></div><div class="cubuk-iz"><div class="cubuk-dolgu" style="width:${yuzde}%"></div></div></div>`;
+            }).join("")
+          : `<p style="color:var(--metin-ikincil); font-size:0.85rem;">Aktif istif kaydı bulunmuyor.</p>`;
+
+        const parselMap = {};
+        aktifIstifler.forEach((i) => { parselMap[i.parselKonum || "Belirsiz"] = (parselMap[i.parselKonum || "Belirsiz"] || 0) + Number(i.m3 || 0); });
+        const parselSirali = Object.entries(parselMap).sort((a, b) => b[1] - a[1]);
+        document.getElementById("parsel-dagilim-alani").innerHTML = parselSirali.length
+          ? parselSirali.map(([parsel, m3]) => {
+              const yuzde = toplamAktifM3 > 0 ? Math.round((m3 / toplamAktifM3) * 100) : 0;
+              return `<div class="cubuk-oge"><div class="cubuk-ust"><span><strong>${parsel}</strong></span><span>${sayiFormat(m3)} m³ (%${yuzde})</span></div><div class="cubuk-iz"><div class="cubuk-dolgu parsel" style="width:${yuzde}%"></div></div></div>`;
+            }).join("")
+          : `<p style="color:var(--metin-ikincil); font-size:0.85rem;">Parsel yerleşim verisi yok.</p>`;
+
+        document.getElementById("seflik-ozet-tbody").innerHTML = veri.seflikler.map((sef) => {
+          const kayitlar = veri.girisKayitlari.filter((g) => g.seflik === sef.ad);
+          const yapilan = kayitlar.filter((g) => g.mutabakatDurumu === "YAPILDI").length;
+          const bek = kayitlar.filter((g) => g.mutabakatDurumu === "YAPILMADI").length;
+          const hacim = kayitlar.reduce((t, g) => t + Number(g.m3 || 0), 0);
+          const oran = kayitlar.length > 0 ? Math.round((yapilan / kayitlar.length) * 100) : 100;
+          return `<tr>
+            <td><strong>${sef.ad}</strong></td>
+            <td>${sef.memur}</td>
+            <td class="sayi">${tamSayiFormat(kayitlar.length)}</td>
+            <td class="sayi"><span class="rozet rozet-yesil">${yapilan}</span></td>
+            <td class="sayi">${bek > 0 ? `<span class="rozet rozet-kirmizi">${bek}</span>` : `<span class="rozet rozet-gri">0</span>`}</td>
+            <td class="sayi"><strong>${sayiFormat(hacim)}</strong></td>
+            <td><div class="oran-kutu"><div class="mini-bar"><div class="mini-bar-ic" style="width:${oran}%"></div></div><span style="font-size:0.78rem; font-weight:600;">%${oran}</span></div></td>
+          </tr>`;
+        }).join("");
+      }
+
+      // ---------------- MODÜL 02 DEPO GİRİŞ ----------------
+      document.getElementById("f-tarih").value = bugun;
+      document.getElementById("f-ster").addEventListener("input", () => {
+        const ster = Number(document.getElementById("f-ster").value) || 0;
+        if (ster > 0) document.getElementById("f-m3").value = sterToM3(ster, document.getElementById("f-agac").value);
+      });
+
+      document.getElementById("giris-formu").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const veri = TarakciDB.yukle();
+        const yeni = {
+          id: TarakciDB.benzersizId("gir"),
+          tarih: document.getElementById("f-tarih").value,
+          ciltNo: document.getElementById("f-cilt").value.trim(),
+          pusulaNo: document.getElementById("f-pusula").value.trim(),
+          seflik: document.getElementById("f-seflik").value,
+          bolmeNo: document.getElementById("f-bolme").value.trim(),
+          agacCinsi: document.getElementById("f-agac").value,
+          urunNevi: document.getElementById("f-urun").value,
+          adet: Number(document.getElementById("f-adet").value) || 0,
+          ster: Number(document.getElementById("f-ster").value) || 0,
+          m3: Number(document.getElementById("f-m3").value) || 0,
+          nakliyatci: document.getElementById("f-nakliyatci").value.trim(),
+          mutabakatDurumu: "YAPILMADI",
+          mutabakatTarihi: ""
+        };
+        veri.girisKayitlari.unshift(yeni);
+        TarakciDB.kaydet(veri);
+        e.target.reset();
+        document.getElementById("f-tarih").value = bugun;
+        bildirimGoster(`Pusula eklendi: ${yeni.ciltNo} / ${yeni.pusulaNo}`);
+        tumEkranlariGuncelle();
+      });
+
+      function suzulenGirisler() {
+        const veri = TarakciDB.yukle();
+        const aranan = document.getElementById("arama-kutusu").value.toLowerCase().trim();
+        const seflik = document.getElementById("filtre-seflik").value;
+        const durum = document.getElementById("filtre-durum").value;
+        return veri.girisKayitlari.filter((k) => {
+          if (seflik && k.seflik !== seflik) return false;
+          if (durum && k.mutabakatDurumu !== durum) return false;
+          if (aranan && !`${k.ciltNo} ${k.pusulaNo} ${k.bolmeNo} ${k.nakliyatci} ${k.agacCinsi} ${k.urunNevi}`.toLowerCase().includes(aranan)) return false;
+          return true;
+        });
+      }
+
+      function girisTablosuCiz() {
+        const liste = suzulenGirisler();
+        let tAdet = 0, tSter = 0, tM3 = 0;
+        document.getElementById("giris-tbody").innerHTML = liste.map((k) => {
+          tAdet += Number(k.adet) || 0;
+          tSter += Number(k.ster) || 0;
+          tM3 += Number(k.m3) || 0;
+          const rozet = k.mutabakatDurumu === "YAPILDI"
+            ? `<span class="rozet rozet-yesil">✓ YAPILDI</span>`
+            : `<span class="rozet rozet-kirmizi">⏳ YAPILMADI</span>`;
+          return `<tr>
+            <td>${tarihFormat(k.tarih)}</td>
+            <td><strong>${k.ciltNo}</strong> / ${k.pusulaNo}</td>
+            <td>${k.seflik}</td>
+            <td>${k.bolmeNo}</td>
+            <td><strong>${k.agacCinsi}</strong> — ${k.urunNevi}</td>
+            <td class="sayi">${tamSayiFormat(k.adet)}</td>
+            <td class="sayi">${sayiFormat(k.ster, 2)}</td>
+            <td class="sayi"><strong>${sayiFormat(k.m3)}</strong></td>
+            <td>${k.nakliyatci}</td>
+            <td><button type="button" class="durum-buton" data-durum-id="${k.id}">${rozet}</button></td>
+            <td><button type="button" class="btn btn-tehlike btn-kucuk" data-sil-gir="${k.id}">Sil</button></td>
+          </tr>`;
+        }).join("");
+        document.getElementById("toplam-kayit-sayisi").textContent = liste.length;
+        document.getElementById("alt-toplam-adet").textContent = tamSayiFormat(tAdet);
+        document.getElementById("alt-toplam-ster").textContent = sayiFormat(tSter, 2);
+        document.getElementById("alt-toplam-m3").textContent = sayiFormat(tM3);
+      }
+
+      document.getElementById("giris-tbody").addEventListener("click", (e) => {
+        const dBtn = e.target.closest("[data-durum-id]");
+        if (dBtn) {
+          const veri = TarakciDB.yukle();
+          const k = veri.girisKayitlari.find((g) => g.id === dBtn.getAttribute("data-durum-id"));
+          if (k) {
+            k.mutabakatDurumu = k.mutabakatDurumu === "YAPILDI" ? "YAPILMADI" : "YAPILDI";
+            k.mutabakatTarihi = k.mutabakatDurumu === "YAPILDI" ? bugun : "";
+            TarakciDB.kaydet(veri);
+            bildirimGoster(`Mutabakat durumu: ${k.mutabakatDurumu}`);
+            tumEkranlariGuncelle();
+          }
+          return;
+        }
+        const sBtn = e.target.closest("[data-sil-gir]");
+        if (sBtn && confirm("Bu pusula kaydını silmek istiyor musunuz?")) {
+          const veri = TarakciDB.yukle();
+          veri.girisKayitlari = veri.girisKayitlari.filter((g) => g.id !== sBtn.getAttribute("data-sil-gir"));
+          TarakciDB.kaydet(veri);
+          bildirimGoster("Pusula kaydı silindi.");
+          tumEkranlariGuncelle();
+        }
+      });
+
+      ["arama-kutusu", "filtre-seflik", "filtre-durum"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", girisTablosuCiz);
+      });
+
+      document.getElementById("btn-csv-indir").addEventListener("click", () => {
+        const liste = suzulenGirisler();
+        excelCsvIndir(
+          "tarakci_depo_giris_pusulalari.csv",
+          ["Tarih", "Cilt No", "Pusula No", "Şeflik", "Bölme", "Ağaç Cinsi", "Ürün Nev'i", "Adet", "Ster", "m3", "Nakliyatçı", "Mutabakat"],
+          liste.map((k) => [k.tarih, k.ciltNo, k.pusulaNo, k.seflik, k.bolmeNo, k.agacCinsi, k.urunNevi, k.adet, k.ster, k.m3, k.nakliyatci, k.mutabakatDurumu])
+        );
+      });
+
+      // ---------------- MODÜL 03 İSTİF & İHALE ----------------
+      const ASAMALAR = ["STOKTA", "İHALE", "EVET GİTTİ", "EVET TAM"];
+      let seciliDurumFiltre = "";
+
+      document.getElementById("istif-formu").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const veri = TarakciDB.yukle();
+        const yeni = {
+          id: TarakciDB.benzersizId("ist"),
+          istifNo: document.getElementById("i-istif").value.trim(),
+          partiNo: document.getElementById("i-parti").value.trim(),
+          seflik: document.getElementById("i-seflik").value,
+          agacCinsi: document.getElementById("i-agac").value,
+          urunNevi: document.getElementById("i-urun").value,
+          adet: Number(document.getElementById("i-adet").value) || 0,
+          m3: Number(document.getElementById("i-m3").value) || 0,
+          parselKonum: document.getElementById("i-parsel").value,
+          ihaleTarihi: document.getElementById("i-ihale-tarih").value,
+          durum: document.getElementById("i-durum").value
+        };
+        veri.istifKayitlari.unshift(yeni);
+        TarakciDB.kaydet(veri);
+        e.target.reset();
+        bildirimGoster(`İstif kaydedildi: ${yeni.istifNo}`);
+        tumEkranlariGuncelle();
+      });
+
+      function istifTablosuCiz() {
+        const veri = TarakciDB.yukle();
+        const liste = veri.istifKayitlari.filter((i) => !seciliDurumFiltre || i.durum === seciliDurumFiltre);
+        let tAdet = 0, tM3 = 0;
+
+        document.getElementById("istif-tbody").innerHTML = liste.map((i) => {
+          tAdet += Number(i.adet) || 0;
+          tM3 += Number(i.m3) || 0;
+          const sonraki = ASAMALAR[(ASAMALAR.indexOf(i.durum) + 1) % ASAMALAR.length];
+          const rozetSinif = i.durum === "STOKTA" ? "rozet-yesil" : i.durum === "İHALE" ? "rozet-mavi" : i.durum === "EVET GİTTİ" ? "rozet-sari" : "rozet-gri";
+          return `<tr>
+            <td><strong>${i.istifNo}</strong> / <span style="color:var(--ogm-orta); font-weight:600;">${i.partiNo}</span></td>
+            <td>${i.seflik}</td>
+            <td><strong>${i.agacCinsi}</strong> — ${i.urunNevi}</td>
+            <td><span class="parsel-etiket">${i.parselKonum}</span></td>
+            <td class="sayi">${tamSayiFormat(i.adet)}</td>
+            <td class="sayi"><strong>${sayiFormat(i.m3)}</strong></td>
+            <td>${tarihFormat(i.ihaleTarihi)}</td>
+            <td><span class="rozet ${rozetSinif}">${i.durum}</span></td>
+            <td style="display:flex; gap:0.35rem;">
+              <button type="button" class="btn btn-ikincil btn-kucuk" data-ilerlet-id="${i.id}">→ ${sonraki}</button>
+              <button type="button" class="btn btn-tehlike btn-kucuk" data-sil-ist="${i.id}">Sil</button>
+            </td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("istif-sayisi").textContent = liste.length;
+        document.getElementById("istif-toplam-adet").textContent = tamSayiFormat(tAdet);
+        document.getElementById("istif-toplam-m3").textContent = sayiFormat(tM3);
+      }
+
+      document.getElementById("durum-sekmeler").addEventListener("click", (e) => {
+        const btn = e.target.closest(".sekme-btn");
+        if (!btn) return;
+        document.querySelectorAll(".sekme-btn").forEach((b) => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        seciliDurumFiltre = btn.getAttribute("data-durum");
+        istifTablosuCiz();
+      });
+
+      document.getElementById("istif-tbody").addEventListener("click", (e) => {
+        const iBtn = e.target.closest("[data-ilerlet-id]");
+        if (iBtn) {
+          const veri = TarakciDB.yukle();
+          const k = veri.istifKayitlari.find((i) => i.id === iBtn.getAttribute("data-ilerlet-id"));
+          if (k) {
+            k.durum = ASAMALAR[(ASAMALAR.indexOf(k.durum) + 1) % ASAMALAR.length];
+            if (k.durum === "İHALE" && !k.ihaleTarihi) k.ihaleTarihi = bugun;
+            TarakciDB.kaydet(veri);
+            bildirimGoster(`${k.istifNo} statüsü: ${k.durum}`);
+            tumEkranlariGuncelle();
+          }
+          return;
+        }
+        const sBtn = e.target.closest("[data-sil-ist]");
+        if (sBtn && confirm("Bu istif kaydını silmek istiyor musunuz?")) {
+          const veri = TarakciDB.yukle();
+          veri.istifKayitlari = veri.istifKayitlari.filter((i) => i.id !== sBtn.getAttribute("data-sil-ist"));
+          TarakciDB.kaydet(veri);
+          bildirimGoster("İstif kaydı silindi.");
+          tumEkranlariGuncelle();
+        }
+      });
+
+      document.getElementById("btn-istif-csv").addEventListener("click", () => {
+        const veri = TarakciDB.yukle();
+        excelCsvIndir(
+          "tarakci_istif_ihale_listesi.csv",
+          ["İstif No", "Parti No", "Şeflik", "Ağaç", "Ürün", "Parsel", "Adet", "m3", "İhale Tarihi", "Statü"],
+          veri.istifKayitlari.map((i) => [i.istifNo, i.partiNo, i.seflik, i.agacCinsi, i.urunNevi, i.parselKonum, i.adet, i.m3, i.ihaleTarihi, i.durum])
+        );
+      });
+
+      // ---------------- MODÜL 04 TEFRİK ----------------
+      document.getElementById("t-tarih").value = bugun;
+      function anlikDengeKontrol() {
+        const denge = tefrikDengeHesapla({
+          girenM3: document.getElementById("t-giren").value,
+          cikanTomrukM3: document.getElementById("t-tomruk").value,
+          cikanMadenDiregiM3: document.getElementById("t-maden").value,
+          kalanKagitlikM3: document.getElementById("t-kalan").value
+        });
+        const rozet = document.getElementById("canli-denge-rozet");
+        if (denge.dengeliMi) {
+          rozet.className = "rozet rozet-yesil";
+          rozet.textContent = `✓ Giriş = Çıkış Dengeli (${sayiFormat(denge.giren)} m³)`;
+        } else {
+          rozet.className = "rozet rozet-kirmizi";
+          rozet.textContent = `⚠️ Hacim Farkı: ${sayiFormat(denge.fark)} m³`;
+        }
+        return denge;
+      }
+      document.querySelectorAll(".denge-input").forEach((inp) => inp.addEventListener("input", anlikDengeKontrol));
+
+      document.getElementById("tefrik-formu").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const denge = anlikDengeKontrol();
+        if (!denge.dengeliMi) {
+          alert(`Giren hacim (${sayiFormat(denge.giren)} m³) ile çıkan toplam (${sayiFormat(denge.cikan)} m³) eşit olmalıdır.`);
+          return;
+        }
+        const veri = TarakciDB.yukle();
+        const yeni = {
+          id: TarakciDB.benzersizId("tef"),
+          tarih: document.getElementById("t-tarih").value,
+          tutanakNo: document.getElementById("t-no").value.trim(),
+          seflik: document.getElementById("t-seflik").value,
+          agacCinsi: document.getElementById("t-agac").value,
+          kaynakUrun: document.getElementById("t-kaynak").value,
+          girenM3: Number(document.getElementById("t-giren").value) || 0,
+          cikanTomrukM3: Number(document.getElementById("t-tomruk").value) || 0,
+          cikanMadenDiregiM3: Number(document.getElementById("t-maden").value) || 0,
+          kalanKagitlikM3: Number(document.getElementById("t-kalan").value) || 0,
+          aciklama: document.getElementById("t-aciklama").value.trim()
+        };
+        veri.tefrikKayitlari.unshift(yeni);
+        TarakciDB.kaydet(veri);
+        bildirimGoster(`Tefrik tutanağı kaydedildi: ${yeni.tutanakNo}`);
+        tumEkranlariGuncelle();
+      });
+
+      function tefrikTablosuCiz() {
+        const veri = TarakciDB.yukle();
+        let tGiren = 0, tTomruk = 0, tMaden = 0, tKalan = 0;
+        document.getElementById("tefrik-tbody").innerHTML = veri.tefrikKayitlari.map((k) => {
+          tGiren += Number(k.girenM3) || 0;
+          tTomruk += Number(k.cikanTomrukM3) || 0;
+          tMaden += Number(k.cikanMadenDiregiM3) || 0;
+          tKalan += Number(k.kalanKagitlikM3) || 0;
+          const d = tefrikDengeHesapla(k);
+          return `<tr>
+            <td>${tarihFormat(k.tarih)}</td>
+            <td><strong>${k.tutanakNo}</strong></td>
+            <td>${k.seflik} — <strong>${k.agacCinsi}</strong></td>
+            <td>${k.kaynakUrun}</td>
+            <td class="sayi"><strong>${sayiFormat(k.girenM3)}</strong></td>
+            <td class="sayi">${sayiFormat(k.cikanTomrukM3)}</td>
+            <td class="sayi">${sayiFormat(k.cikanMadenDiregiM3)}</td>
+            <td class="sayi">${sayiFormat(k.kalanKagitlikM3)}</td>
+            <td>${d.dengeliMi ? `<span class="rozet rozet-yesil">✓ Eşit</span>` : `<span class="rozet rozet-kirmizi">Fark: ${sayiFormat(d.fark)}</span>`}</td>
+            <td><button type="button" class="btn btn-tehlike btn-kucuk" data-sil-tef="${k.id}">Sil</button></td>
+          </tr>`;
+        }).join("");
+        document.getElementById("top-giren").textContent = sayiFormat(tGiren);
+        document.getElementById("top-tomruk").textContent = sayiFormat(tTomruk);
+        document.getElementById("top-maden").textContent = sayiFormat(tMaden);
+        document.getElementById("top-kalan").textContent = sayiFormat(tKalan);
+      }
+
+      document.getElementById("tefrik-tbody").addEventListener("click", (e) => {
+        const sBtn = e.target.closest("[data-sil-tef]");
+        if (sBtn && confirm("Bu tefrik kaydını silmek istiyor musunuz?")) {
+          const veri = TarakciDB.yukle();
+          veri.tefrikKayitlari = veri.tefrikKayitlari.filter((t) => t.id !== sBtn.getAttribute("data-sil-tef"));
+          TarakciDB.kaydet(veri);
+          bildirimGoster("Tefrik kaydı silindi.");
+          tumEkranlariGuncelle();
+        }
+      });
+
+      document.getElementById("btn-tefrik-csv").addEventListener("click", () => {
+        const veri = TarakciDB.yukle();
+        excelCsvIndir(
+          "tarakci_tefrik_cetveli.csv",
+          ["Tarih", "Tutanak No", "Şeflik", "Ağaç", "Kaynak", "Giren m3", "Tomruk m3", "Maden Dir m3", "Kalan Kağıtlık m3", "Açıklama"],
+          veri.tefrikKayitlari.map((k) => [k.tarih, k.tutanakNo, k.seflik, k.agacCinsi, k.kaynakUrun, k.girenM3, k.cikanTomrukM3, k.cikanMadenDiregiM3, k.kalanKagitlikM3, k.aciklama])
+        );
+      });
+
+      // ---------------- MODÜL 05 MUTABAKAT TUTANAĞI ----------------
+      document.getElementById("m-tutanak-tarih").value = bugun;
+      document.getElementById("m-baslangic").value = "2026-01-01";
+      document.getElementById("m-bitis").value = bugun;
+
+      function memuruGuncelle() {
+        const veri = TarakciDB.yukle();
+        const secilen = veri.seflikler.find((s) => s.ad === document.getElementById("m-seflik").value);
+        document.getElementById("m-memur").value = secilen ? secilen.memur : "";
+      }
+
+      function tutanagiOlustur() {
+        const veri = TarakciDB.yukle();
+        const seflik = document.getElementById("m-seflik").value;
+        const baslangic = document.getElementById("m-baslangic").value;
+        const bitis = document.getElementById("m-bitis").value;
+        const sadeceYapilmayanlar = document.getElementById("m-kapsam").value === "bekleyen";
+        const memur = document.getElementById("m-memur").value;
+        const tutanakTarih = document.getElementById("m-tutanak-tarih").value;
+
+        const ozet = mutabakatOzetOlustur(veri.girisKayitlari, { seflik, baslangic, bitis, sadeceYapilmayanlar });
+
+        document.getElementById("t-bolge").textContent = veri.kurumBilgisi.bolgeMudurlugu;
+        document.getElementById("t-isletme").textContent = veri.kurumBilgisi.isletmeMudurlugu;
+        document.getElementById("t-depo").textContent = veri.kurumBilgisi.depoAdi;
+        document.getElementById("t-depo-beyan").textContent = veri.kurumBilgisi.depoAdi;
+        document.getElementById("t-tarih-metin").textContent = tarihFormat(tutanakTarih);
+        document.getElementById("t-seflik-metin").textContent = seflik;
+        document.getElementById("t-seflik-beyan").textContent = seflik;
+        document.getElementById("t-donem-metin").textContent = `${tarihFormat(baslangic)} — ${tarihFormat(bitis)}`;
+        document.getElementById("t-pusula-listesi").textContent = ozet.pusulaMetni;
+
+        const govde = document.getElementById("t-tablo-govde");
+        govde.innerHTML = ozet.satirlar.length === 0
+          ? `<tr><td colspan="7" style="text-align:center; padding:16px;">Seçili kriterlere uygun sevk pusulası bulunamadı.</td></tr>`
+          : ozet.satirlar.map((s, idx) => `<tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td>${s.agacCinsi}</td>
+              <td>${s.urunNevi}</td>
+              <td class="sayi">${tamSayiFormat(s.pusulaSayisi)}</td>
+              <td class="sayi">${tamSayiFormat(s.adet)}</td>
+              <td class="sayi">${sayiFormat(s.ster, 2)}</td>
+              <td class="sayi"><strong>${sayiFormat(s.m3)}</strong></td>
+            </tr>`).join("");
+
+        document.getElementById("t-top-pusula").textContent = tamSayiFormat(ozet.kayitlar.length);
+        document.getElementById("t-top-adet").textContent = tamSayiFormat(ozet.toplamAdet);
+        document.getElementById("t-top-ster").textContent = sayiFormat(ozet.toplamSter, 2);
+        document.getElementById("t-top-m3").textContent = sayiFormat(ozet.toplamM3);
+        document.getElementById("t-imza-seflik").textContent = `${seflik} Orman İşletme Şefliği`;
+        document.getElementById("t-imza-memur").textContent = memur || "İlgili Memur";
+        document.getElementById("t-imza-depo-sefi").textContent = veri.kurumBilgisi.depoSefi;
+        document.getElementById("t-imza-depo-unvan").textContent = veri.kurumBilgisi.unvan;
+        return ozet;
+      }
+
+      document.getElementById("m-seflik").addEventListener("change", () => { memuruGuncelle(); tutanagiOlustur(); });
+      ["m-baslangic", "m-bitis", "m-kapsam", "m-memur", "m-tutanak-tarih"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", tutanagiOlustur);
+      });
+      document.getElementById("btn-sadece-yazdir").addEventListener("click", () => window.print());
+      document.getElementById("btn-onayla-ve-yazdir").addEventListener("click", () => {
+        const ozet = tutanagiOlustur();
+        if (ozet.kayitlar.length === 0) { alert("Onaylanacak sevk pusulası bulunamadı."); return; }
+        const veri = TarakciDB.yukle();
+        const tTarih = document.getElementById("m-tutanak-tarih").value || bugun;
+        const idSet = new Set(ozet.kayitlar.map((k) => k.id));
+        veri.girisKayitlari.forEach((g) => {
+          if (idSet.has(g.id)) { g.mutabakatDurumu = "YAPILDI"; g.mutabakatTarihi = tTarih; }
+        });
+        TarakciDB.kaydet(veri);
+        bildirimGoster(`${ozet.kayitlar.length} adet pusula YAPILDI olarak onaylandı.`);
+        tumEkranlariGuncelle();
+        window.print();
+      });
+
+      // ---------------- MODÜL 06 EXCEL, BULUT & PARAMETRELER ----------------
+      let aktifWorkbook = null;
+      let cozumlenenKayitlar = [];
+
+      document.getElementById("excel-dosya-input").addEventListener("change", async (e) => {
+        const dosya = e.target.files[0];
+        if (!dosya) return;
+        try {
+          bildirimGoster("Excel dosyası okunuyor...");
+          aktifWorkbook = await TarakciExcel.dosyaOku(dosya);
+          const sekmeSec = document.getElementById("xls-sekme-sec");
+          sekmeSec.innerHTML = aktifWorkbook.SheetNames.map((ad) => `<option value="${ad}">${ad}</option>`).join("");
+          document.getElementById("excel-eslestirme-paneli").style.display = "block";
+          otomatikModulTahminEt(sekmeSec.value);
+          excelOnizlemeGuncelle();
+        } catch (err) {
+          alert("Excel dosyası okunamadı: " + err.message);
+        }
+      });
+
+      function otomatikModulTahminEt(sekmeAdi) {
+        const norm = sekmeAdi.toLowerCase();
+        const modulSec = document.getElementById("xls-modul-sec");
+        if (norm.includes("istif") || norm.includes("ihale") || norm.includes("stok")) modulSec.value = "istif";
+        else if (norm.includes("tefrik") || norm.includes("dönüş")) modulSec.value = "tefrik";
+        else modulSec.value = "giris";
+      }
+
+      document.getElementById("xls-sekme-sec").addEventListener("change", (e) => {
+        otomatikModulTahminEt(e.target.value);
+        excelOnizlemeGuncelle();
+      });
+      document.getElementById("xls-modul-sec").addEventListener("change", excelOnizlemeGuncelle);
+
+      function excelOnizlemeGuncelle() {
+        if (!aktifWorkbook) return;
+        const sekme = document.getElementById("xls-sekme-sec").value;
+        const modul = document.getElementById("xls-modul-sec").value;
+        cozumlenenKayitlar = TarakciExcel.sekmeSatirlariniCoz(aktifWorkbook, sekme, modul);
+
+        const thead = document.getElementById("xls-onizleme-thead");
+        const tbody = document.getElementById("xls-onizleme-tbody");
+        const ozetEl = document.getElementById("xls-ozet-bilgi");
+
+        if (cozumlenenKayitlar.length === 0) {
+          ozetEl.textContent = "⚠️ Bu sekmede eşleşen geçerli veri satırı bulunamadı. Lütfen başka bir sekme veya hedef modül seçin.";
+          thead.innerHTML = ""; tbody.innerHTML = "";
+          return;
+        }
+
+        const ornek = cozumlenenKayitlar.slice(0, 8);
+        if (modul === "giris") {
+          const topM3 = cozumlenenKayitlar.reduce((t, k) => t + (k.m3 || 0), 0);
+          ozetEl.textContent = `✓ "${sekme}" sekmesinden ${cozumlenenKayitlar.length} pusula okundu (Toplam: ${sayiFormat(topM3)} m³):`;
+          thead.innerHTML = `<tr><th>Tarih</th><th>Cilt/Pusula</th><th>Şeflik</th><th>Bölme</th><th>Ağaç & Ürün</th><th class="sayi">Adet</th><th class="sayi">m³</th></tr>`;
+          tbody.innerHTML = ornek.map((k) => `<tr><td>${k.tarih}</td><td>${k.ciltNo}/${k.pusulaNo}</td><td>${k.seflik}</td><td>${k.bolmeNo}</td><td>${k.agacCinsi} - ${k.urunNevi}</td><td class="sayi">${tamSayiFormat(k.adet)}</td><td class="sayi">${sayiFormat(k.m3)}</td></tr>`).join("");
+        } else if (modul === "istif") {
+          const topM3 = cozumlenenKayitlar.reduce((t, k) => t + (k.m3 || 0), 0);
+          ozetEl.textContent = `✓ "${sekme}" sekmesinden ${cozumlenenKayitlar.length} istif okundu (Toplam: ${sayiFormat(topM3)} m³):`;
+          thead.innerHTML = `<tr><th>İstif/Parti</th><th>Şeflik</th><th>Ağaç & Ürün</th><th>Parsel</th><th class="sayi">Adet</th><th class="sayi">m³</th><th>Statü</th></tr>`;
+          tbody.innerHTML = ornek.map((k) => `<tr><td>${k.istifNo}/${k.partiNo}</td><td>${k.seflik}</td><td>${k.agacCinsi} - ${k.urunNevi}</td><td>${k.parselKonum}</td><td class="sayi">${tamSayiFormat(k.adet)}</td><td class="sayi">${sayiFormat(k.m3)}</td><td>${k.durum}</td></tr>`).join("");
+        } else {
+          const topM3 = cozumlenenKayitlar.reduce((t, k) => t + (k.girenM3 || 0), 0);
+          ozetEl.textContent = `✓ "${sekme}" sekmesinden ${cozumlenenKayitlar.length} tefrik kaydı okundu (Giren: ${sayiFormat(topM3)} m³):`;
+          thead.innerHTML = `<tr><th>Tarih</th><th>Tutanak</th><th>Şeflik</th><th>Ağaç</th><th class="sayi">Giren m³</th><th class="sayi">Tomruk m³</th><th class="sayi">Maden m³</th><th class="sayi">Kalan m³</th></tr>`;
+          tbody.innerHTML = ornek.map((k) => `<tr><td>${k.tarih}</td><td>${k.tutanakNo}</td><td>${k.seflik}</td><td>${k.agacCinsi}</td><td class="sayi">${sayiFormat(k.girenM3)}</td><td class="sayi">${sayiFormat(k.cikanTomrukM3)}</td><td class="sayi">${sayiFormat(k.cikanMadenDiregiM3)}</td><td class="sayi">${sayiFormat(k.kalanKagitlikM3)}</td></tr>`).join("");
+        }
+      }
+
+      document.getElementById("btn-excel-aktar").addEventListener("click", () => {
+        if (cozumlenenKayitlar.length === 0) { alert("Aktarılacak kayıt bulunamadı."); return; }
+        const veri = TarakciDB.yukle();
+        const modul = document.getElementById("xls-modul-sec").value;
+        const mod = document.getElementById("xls-mod-sec").value;
+
+        if (modul === "giris") veri.girisKayitlari = mod === "degistir" ? cozumlenenKayitlar : [...cozumlenenKayitlar, ...veri.girisKayitlari];
+        else if (modul === "istif") veri.istifKayitlari = mod === "degistir" ? cozumlenenKayitlar : [...cozumlenenKayitlar, ...veri.istifKayitlari];
+        else if (modul === "tefrik") veri.tefrikKayitlari = mod === "degistir" ? cozumlenenKayitlar : [...cozumlenenKayitlar, ...veri.tefrikKayitlari];
+
+        TarakciDB.kaydet(veri, true);
+        bildirimGoster(`${cozumlenenKayitlar.length} kayıt başarıyla aktarıldı!`);
+        tumEkranlariGuncelle();
+      });
+
+      document.getElementById("btn-ornek-excel").addEventListener("click", async () => {
+        try {
+          await TarakciExcel.ornekExcelIndir();
+          bildirimGoster("Örnek Excel şablonu (.xlsx) indirildi.");
+        } catch (err) { alert(err.message); }
+      });
+
+      // Firebase Ayarları
+      const fbAyar = TarakciBulut.ayarOku();
+      document.getElementById("fb-url").value = fbAyar.firebaseUrl || "";
+      document.getElementById("fb-dugum").value = fbAyar.dugumYolu || "tarakci_erp";
+      document.getElementById("fb-auth").value = fbAyar.authSecret || "";
+
+      document.getElementById("btn-fb-test").addEventListener("click", async () => {
+        const sonucEl = document.getElementById("fb-test-sonuc");
+        sonucEl.style.color = "var(--metin-ikincil)";
+        sonucEl.textContent = "Bağlantı test ediliyor...";
+        const res = await TarakciBulut.baglantiTestEt({
+          firebaseUrl: document.getElementById("fb-url").value,
+          dugumYolu: document.getElementById("fb-dugum").value,
+          authSecret: document.getElementById("fb-auth").value
+        });
+        sonucEl.style.color = res.basarili ? "var(--ogm-vurgu)" : "var(--kirmizi)";
+        sonucEl.textContent = (res.basarili ? "✓ " : "✗ ") + res.mesaj;
+      });
+
+      document.getElementById("firebase-formu").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("fb-url").value.trim();
+        if (!url) { alert("Lütfen geçerli bir Firebase Realtime Database URL'si girin."); return; }
+        TarakciBulut.ayarKaydet({
+          aktif: true,
+          firebaseUrl: url,
+          dugumYolu: document.getElementById("fb-dugum").value,
+          authSecret: document.getElementById("fb-auth").value
+        });
+        bildirimGoster("Firebase canlı senkronizasyonu etkinleştirildi!");
+      });
+
+      document.getElementById("btn-fb-simdi-gonder").addEventListener("click", async () => {
+        const ok = await TarakciBulut.bulutaGonder(TarakciDB.yukle());
+        bildirimGoster(ok ? "Veriler buluta gönderildi." : "Bulut bağlantısı aktif değil.");
+      });
+
+      document.getElementById("btn-fb-simdi-cek").addEventListener("click", async () => {
+        await TarakciBulut.buluttanCek(false);
+        tumEkranlariGuncelle();
+      });
+
+      document.getElementById("btn-fb-kapat").addEventListener("click", () => {
+        TarakciBulut.ayarKaydet({ ...TarakciBulut.ayarOku(), aktif: false });
+        bildirimGoster("Bulut kapatıldı, yerel moda geçildi.");
+      });
+
+      // Kurum & Şeflik Parametreleri
+      function kurumuDoldur() {
+        const veri = TarakciDB.yukle();
+        document.getElementById("k-bolge").value = veri.kurumBilgisi.bolgeMudurlugu;
+        document.getElementById("k-isletme").value = veri.kurumBilgisi.isletmeMudurlugu;
+        document.getElementById("k-depo").value = veri.kurumBilgisi.depoAdi;
+        document.getElementById("k-sef").value = veri.kurumBilgisi.depoSefi;
+        document.getElementById("k-unvan").value = veri.kurumBilgisi.unvan;
+      }
+
+      document.getElementById("kurum-formu").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const veri = TarakciDB.yukle();
+        veri.kurumBilgisi.bolgeMudurlugu = document.getElementById("k-bolge").value.trim();
+        veri.kurumBilgisi.isletmeMudurlugu = document.getElementById("k-isletme").value.trim();
+        veri.kurumBilgisi.depoAdi = document.getElementById("k-depo").value.trim();
+        veri.kurumBilgisi.depoSefi = document.getElementById("k-sef").value.trim();
+        veri.kurumBilgisi.unvan = document.getElementById("k-unvan").value.trim();
+        TarakciDB.kaydet(veri, true);
+        bildirimGoster("Kurum bilgileri güncellendi.");
+        tumEkranlariGuncelle();
+      });
+
+      function seflikleriCiz() {
+        const veri = TarakciDB.yukle();
+        document.getElementById("seflik-param-tbody").innerHTML = veri.seflikler.map((s) => `<tr>
+          <td><strong>${s.ad}</strong></td>
+          <td>${s.memur}</td>
+          <td>${s.bolge || "-"}</td>
+          <td><button type="button" class="btn btn-tehlike btn-kucuk" data-sil-sef="${s.id}">Kaldır</button></td>
+        </tr>`).join("");
+      }
+
+      document.getElementById("seflik-ekle-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const veri = TarakciDB.yukle();
+        const ad = document.getElementById("s-ad").value.trim();
+        veri.seflikler.push({
+          id: TarakciDB.benzersizId("sef"),
+          ad,
+          memur: document.getElementById("s-memur").value.trim(),
+          bolge: document.getElementById("s-bolge").value.trim()
+        });
+        TarakciDB.kaydet(veri, true);
+        e.target.reset();
+        bildirimGoster(`Şeflik eklendi: ${ad}`);
+        tumEkranlariGuncelle();
+      });
+
+      document.getElementById("seflik-param-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-sil-sef]");
+        if (btn && confirm("Bu şefliği listeden kaldırmak istiyor musunuz?")) {
+          const veri = TarakciDB.yukle();
+          veri.seflikler = veri.seflikler.filter((s) => s.id !== btn.getAttribute("data-sil-sef"));
+          TarakciDB.kaydet(veri, true);
+          bildirimGoster("Şeflik kaldırıldı.");
+          tumEkranlariGuncelle();
+        }
+      });
+
+      document.getElementById("btn-json-yedek").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(TarakciDB.yukle(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `tarakci_depo_erp_yedek_${bugun}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        bildirimGoster("JSON yedeği indirildi.");
+      });
+
+      document.getElementById("json-dosya-input").addEventListener("change", (e) => {
+        const dosya = e.target.files[0];
+        if (!dosya) return;
+        const okuyucu = new FileReader();
+        okuyucu.onload = (ev) => {
+          try {
+            const icerik = JSON.parse(ev.target.result);
+            if (!icerik.girisKayitlari || !icerik.istifKayitlari) throw new Error("Geçersiz yedek formatı.");
+            TarakciDB.kaydet(icerik, true);
+            tumEkranlariGuncelle();
+            bildirimGoster("Yedek geri yüklendi!");
+          } catch (err) { alert("Dosya okunamadı: " + err.message); }
+        };
+        okuyucu.readAsText(dosya);
+      });
+
+      document.getElementById("btn-fabrika-sifirla").addEventListener("click", () => {
+        if (confirm("Tüm kayıtlar sıfırlanıp başlangıç verilerine dönülecek. Emin misiniz?")) {
+          TarakciDB.sifirla();
+          tumEkranlariGuncelle();
+          bildirimGoster("Varsayılan demo verileri yüklendi.");
+        }
+      });
+
+      function tumEkranlariGuncelle() {
+        secimKutulariniDoldur();
+        genelBakisCiz();
+        girisTablosuCiz();
+        istifTablosuCiz();
+        tefrikTablosuCiz();
+        memuruGuncelle();
+        tutanagiOlustur();
+        kurumuDoldur();
+        seflikleriCiz();
+      }
+
+      window.addEventListener("tarakci:veri-guncellendi", tumEkranlariGuncelle);
+
+      tumEkranlariGuncelle();
+      const ilkBekleyen = TarakciDB.yukle().girisKayitlari.find((g) => g.mutabakatDurumu === "YAPILMADI");
+      if (ilkBekleyen) {
+        document.getElementById("m-seflik").value = ilkBekleyen.seflik;
+        memuruGuncelle();
+        tutanagiOlustur();
+      }
+      anlikDengeKontrol();
+      TarakciBulut.baslat();
+    });
+  </script>
+</body>
+</html>
