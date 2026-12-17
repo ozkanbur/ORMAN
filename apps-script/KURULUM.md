@@ -26,7 +26,7 @@ Tabloda bir değişiklik varsa Depo takip uygulamasındaki **ETB sevkiyatları**
 5. Üstteki işlev listesinden **kur** işlevini seçip **Çalıştır**'a basın. Google izin isteyecek:
    - Hesabınızı seçin.
    - "Google bu uygulamayı doğrulamadı" uyarısı çıkarsa **Gelişmiş** → **ORMAN sevkiyat eşitleme (güvenli değil) sayfasına git** deyin. Uyarı, betiği sizin yazdığınız için çıkar.
-   - İstenen izinler: tabloları okumak, Firebase verisine yazmak, internete istek göndermek ve zamanlayıcı kurmak. **İzin ver** deyin.
+   - İstenen izinler: tablolarınıza erişmek (betik yalnız okur), Firebase verisine yazmak, internete istek göndermek ve zamanlayıcı kurmak. **İzin ver** deyin.
 6. Alttaki **Yürütme günlüğü**'nde `Eşitlendi: tabloda … satır` ve `Kuruldu: her 15 dakikada bir …` satırlarını görmelisiniz. Uygulamada **ETB sevkiyatları** sayfasının üstünde "STOK TAKİP tablosundan otomatik güncelleniyor" notu çıkar.
 
 Durdurmak için işlev listesinden **durdur** işlevini çalıştırın. Bu, yalnız zamanlayıcıyı kaldırır ve veriye dokunmaz. Aralığı değiştirmek için `AYAR.DAKIKA` değerini değiştirip **kur** işlevini yeniden çalıştırın.
