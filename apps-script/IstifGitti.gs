@@ -6,15 +6,17 @@
 // (İstif icmal, 2025 istifleri için Devir istifleri) şunları yazar:
 //   • Gitti : Stok durumu = GİTTİ, kalan adet = 0, kalan m³ = 0
 //   • Yarım : Stok durumu = YARIM, kalan adet ve kalan m³ defterdeki gibi
+//   • Firma / şahıs uygulamada boşsa defterdeki alıcı firma (alanSirket) yazılır. Dolu isme dokunulmaz.
 // Çıkış adet ve çıkış m³ uygulamada kalandan kendiliğinden hesaplanır.
 // Gitti tarihi yazılmaz: defterde gerçek gidiş tarihi yok. O sütun elle doldurulur.
 //
 // Güvenlik:
-//   • Hiçbir satır silinmez, yeni satır açılmaz. Yalnız yukarıdaki üç alana yazılır.
+//   • Hiçbir satır silinmez, yeni satır açılmaz. Yalnız yukarıdaki dört alana yazılır.
 //   • Barkodlu istifler atlanır. Adet ya da m³ tutmayan istif atlanır ve günlüğe yazılır.
 //   • Yalnız ileri gider: GİTTİ olan istif YARIM ya da TAM yapılmaz, kalan artırılmaz.
 //   • Elle düzeltme korunur: betiğin yazdığı bir değeri uygulamada değiştirirseniz betik o istife,
-//     defterde o istif için yeni bir hareket olana kadar dokunmaz.
+//     defterde o istif için yeni bir hareket olana kadar dokunmaz. Firma bir kez yazılır; sonra elle
+//     değiştirilse ya da silinse de betik o istifin firmasına bir daha dokunmaz.
 //   • Bir seferde AYAR.EN_COK'tan fazla istif değişecekse hiçbir şey yazılmaz, hata verir (Google size e-posta atar).
 //   • Biri aynı anda uygulamada yazıyorsa o tur yazılmaz, bir sonraki turda yeniden denenir.
 //
@@ -130,7 +132,7 @@ function gittiIstek_(yontem, adres, govde) {
 function gittiGunluk_(p, deneme) {
   var o = p.ozet;
   Logger.log((deneme ? "DENEME (hiçbir şey yazılmadı): " : "Eşitlendi: ") + "defterde barkodsuz " + o.defter + " istif · değişen " + o.gorunur
-    + " (gitti " + o.gitti + ", yarım " + o.yarim + ") · zaten aynı " + o.ayni + " · elle düzeltilmiş " + o.elle
+    + " (gitti " + o.gitti + ", yarım " + o.yarim + ", firma " + o.firma + ") · zaten aynı " + o.ayni + " · elle düzeltilmiş " + o.elle
     + " · uygulamada daha ileride " + o.ormanOnde + " · uygulamada bulunamayan " + o.ormandaYok + " · sorunlu " + p.sorunlar.length);
   p.degisenler.forEach(function (d) { Logger.log("  " + d); });
   p.sorunlar.forEach(function (s) { Logger.log("  ATLANDI: " + s); });
@@ -178,7 +180,8 @@ var GITTI = (function () {
           yil: yil, no: no, sekme: s.ad, anahtar: g("anahtar"), durum: stokOf(g("durum")),
           adet: sayi(g("adet")), hacim: sayi(g("hacim")) == null ? null : Math.round(sayi(g("hacim")) * 1000),
           kalanAdet: sayi(g("kalanAdet")), kalanHacim: sayi(g("kalanHacim")) == null ? null : Math.round(sayi(g("kalanHacim")) * 1000),
-          tarih: tarih(g("arsivTarihi")) || tarih(g("sonGuncelleme"))
+          tarih: tarih(g("arsivTarihi")) || tarih(g("sonGuncelleme")),
+          firma: String(g("alanSirket") || "").replace(/\s+/g, " ").trim()
         });
       }
     });
@@ -198,7 +201,7 @@ var GITTI = (function () {
   // Dönen: { yazilacak: [{ dokuman, guncelleme, satirlar: { id: { alan: değer } } }], degisenler: [metin], sorunlar: [metin], ozet }
   function planla(defter, mevcut, o) {
     var YAZAN = "Otomatik (ortak istif defteri)";
-    var ozet = { defter: defter.toplam, gorunur: 0, gitti: 0, yarim: 0, ayni: 0, elle: 0, ormanOnde: 0, ormandaYok: 0, kayit: 0 };
+    var ozet = { defter: defter.toplam, gorunur: 0, gitti: 0, yarim: 0, firma: 0, ayni: 0, elle: 0, ormanOnde: 0, ormandaYok: 0, kayit: 0 };
     var sorunlar = defter.sorunlar.slice(), degisenler = [], dokumanlar = {};
     // uygulamadaki satırlar: tablo → istifNo → [{ dokuman, id, r }]
     var dizin = {};
@@ -217,43 +220,57 @@ var GITTI = (function () {
       if (!l.length) { if (islem) ozet.ormandaYok++; return; }
       if (l.length > 1) { if (islem) sorunlar.push(ad + ": uygulamada bu numarada " + l.length + " satır var"); return; }
       var s = l[0], r = s.r, es = r._es || null;
-      if (!islem) {
-        if (es && es.stok && SIRA[es.stok] > 0) sorunlar.push(ad + ": defterde yeniden \"" + d.durum.toLocaleLowerCase("tr-TR") + "\" görünüyor; uygulamadaki " + es.stok + " işaretine dokunulmadı");
-        return;
-      }
-      if (r.adet !== d.adet || r.hacim == null || d.hacim == null || Math.abs(r.hacim - d.hacim) > HACIM_PAYI) {
-        sorunlar.push(ad + ": adet ya da m³ tutmuyor (uygulama " + r.adet + " ad. " + (r.hacim / 1000) + " m³, defter " + d.adet + " ad. " + (d.hacim / 1000) + " m³)"); return;
-      }
-      var hedef;
-      if (d.durum === "GİTTİ") hedef = { stok: "GİTTİ", kalanAdet: 0, kalanHacim: 0 };
-      else {
-        if (!(d.kalanAdet > 0 && d.kalanAdet < r.adet && d.kalanHacim > 0 && d.kalanHacim < r.hacim + HACIM_PAYI)) {
-          sorunlar.push(ad + ": defterdeki kalan okunamadı ya da tutarsız (" + d.kalanAdet + " ad. " + (d.kalanHacim == null ? "?" : d.kalanHacim / 1000) + " m³)"); return;
+      var tutar = r.adet === d.adet && r.hacim != null && d.hacim != null && Math.abs(r.hacim - d.hacim) <= HACIM_PAYI;
+      var yaz = {}, notlar = [];
+      // 1) Stok durumu ve kalan
+      (function () {
+        if (!islem) {
+          if (es && es.stok && SIRA[es.stok] > 0) sorunlar.push(ad + ": defterde yeniden \"" + d.durum.toLocaleLowerCase("tr-TR") + "\" görünüyor; uygulamadaki " + es.stok + " işaretine dokunulmadı");
+          return;
         }
-        hedef = { stok: "YARIM", kalanAdet: d.kalanAdet, kalanHacim: d.kalanHacim };
+        if (r.adet !== d.adet || r.hacim == null || d.hacim == null || Math.abs(r.hacim - d.hacim) > HACIM_PAYI) {
+          sorunlar.push(ad + ": adet ya da m³ tutmuyor (uygulama " + r.adet + " ad. " + (r.hacim / 1000) + " m³, defter " + d.adet + " ad. " + (d.hacim / 1000) + " m³)"); return;
+        }
+        var hedef;
+        if (d.durum === "GİTTİ") hedef = { stok: "GİTTİ", kalanAdet: 0, kalanHacim: 0 };
+        else {
+          if (!(d.kalanAdet > 0 && d.kalanAdet < r.adet && d.kalanHacim > 0 && d.kalanHacim < r.hacim + HACIM_PAYI)) {
+            sorunlar.push(ad + ": defterdeki kalan okunamadı ya da tutarsız (" + d.kalanAdet + " ad. " + (d.kalanHacim == null ? "?" : d.kalanHacim / 1000) + " m³)"); return;
+          }
+          hedef = { stok: "YARIM", kalanAdet: d.kalanAdet, kalanHacim: d.kalanHacim };
+        }
+        var imza = hedef.stok + "|" + hedef.kalanAdet + "|" + hedef.kalanHacim;
+        var simdi = { stok: stokOf(r.stok), kalanAdet: r.kalanAdet == null ? r.adet : r.kalanAdet, kalanHacim: r.kalanHacim == null ? r.hacim : r.kalanHacim };
+        if (es && es.imza === imza) {
+          // Defter, betiğin son yazdığından beri değişmedi. Uygulamada fark varsa elle düzeltilmiştir: dokunulmaz.
+          var elle = simdi.stok !== es.stok || !esitSayi(simdi.kalanAdet, es.kalanAdet) || !esitSayi(simdi.kalanHacim, es.kalanHacim) || (es.gittiTarih && r.gittiTarih !== es.gittiTarih);
+          if (elle) ozet.elle++; else ozet.ayni++;
+          return;
+        }
+        // Yalnız ileri: uygulama defterden ilerideyse (elle işlenmiş) dokunulmaz.
+        if (SIRA[simdi.stok] > SIRA[hedef.stok] || (simdi.stok === hedef.stok && hedef.stok === "YARIM" && simdi.kalanAdet < hedef.kalanAdet)) { ozet.ormanOnde++; return; }
+        if (simdi.stok !== hedef.stok) yaz.stok = hedef.stok;
+        if (!esitSayi(r.kalanAdet, hedef.kalanAdet)) yaz.kalanAdet = hedef.kalanAdet;
+        if (!esitSayi(r.kalanHacim, hedef.kalanHacim)) yaz.kalanHacim = hedef.kalanHacim;
+        var gt = r.gittiTarih || "";
+        var gorunur = Object.keys(yaz).length > 0;
+        yaz._es = { imza: imza, stok: hedef.stok, kalanAdet: hedef.kalanAdet, kalanHacim: hedef.kalanHacim, gittiTarih: gt || null, z: o.simdi };
+        if (gorunur) {
+          if (hedef.stok === "GİTTİ") ozet.gitti++; else ozet.yarim++;
+          notlar.push((simdi.stok || "boş") + " → " + hedef.stok + (hedef.stok === "YARIM" ? ", kalan " + hedef.kalanAdet + " ad. " + (hedef.kalanHacim / 1000).toLocaleString("tr-TR") + " m³" : "") + (yaz.gittiTarih ? ", gitti tarihi " + yaz.gittiTarih : ""));
+        } else { ozet.ayni++; ozet.kayit++; }
+      })();
+      // 2) Firma: yalnız uygulamada boşsa ve betik bu istife daha önce firma yazmadıysa
+      if (d.firma && !buyuk(r.firma) && !r._ef) {
+        if (tutar) { yaz.firma = d.firma; yaz._ef = d.firma; ozet.firma++; notlar.push("firma " + d.firma); }
+        else if (!islem) sorunlar.push(ad + ": firma yazılmadı, adet ya da m³ tutmuyor");
       }
-      var imza = hedef.stok + "|" + hedef.kalanAdet + "|" + hedef.kalanHacim;
-      var simdi = { stok: stokOf(r.stok), kalanAdet: r.kalanAdet == null ? r.adet : r.kalanAdet, kalanHacim: r.kalanHacim == null ? r.hacim : r.kalanHacim };
-      if (es && es.imza === imza) {
-        // Defter, betiğin son yazdığından beri değişmedi. Uygulamada fark varsa elle düzeltilmiştir: dokunulmaz.
-        var elle = simdi.stok !== es.stok || !esitSayi(simdi.kalanAdet, es.kalanAdet) || !esitSayi(simdi.kalanHacim, es.kalanHacim) || (es.gittiTarih && r.gittiTarih !== es.gittiTarih);
-        if (elle) ozet.elle++; else ozet.ayni++;
-        return;
-      }
-      // Yalnız ileri: uygulama defterden ilerideyse (elle işlenmiş) dokunulmaz.
-      if (SIRA[simdi.stok] > SIRA[hedef.stok] || (simdi.stok === hedef.stok && hedef.stok === "YARIM" && simdi.kalanAdet < hedef.kalanAdet)) { ozet.ormanOnde++; return; }
-      var yaz = {};
-      if (simdi.stok !== hedef.stok) yaz.stok = hedef.stok;
-      if (!esitSayi(r.kalanAdet, hedef.kalanAdet)) yaz.kalanAdet = hedef.kalanAdet;
-      if (!esitSayi(r.kalanHacim, hedef.kalanHacim)) yaz.kalanHacim = hedef.kalanHacim;
-      var gt = r.gittiTarih || "";
-      var gorunur = Object.keys(yaz).length > 0;
-      yaz._es = { imza: imza, stok: hedef.stok, kalanAdet: hedef.kalanAdet, kalanHacim: hedef.kalanHacim, gittiTarih: gt || null, z: o.simdi };
+      var gorunur = Object.keys(yaz).some(function (a) { return a.charAt(0) !== "_"; });
+      if (!Object.keys(yaz).length) return;
       if (gorunur) {
-        yaz._g = YAZAN; yaz._z = o.simdi;
-        ozet.gorunur++; if (hedef.stok === "GİTTİ") ozet.gitti++; else ozet.yarim++;
-        degisenler.push(ad + " (" + tablo + "): " + (simdi.stok || "boş") + " → " + hedef.stok + (hedef.stok === "YARIM" ? ", kalan " + hedef.kalanAdet + " ad. " + (hedef.kalanHacim / 1000).toLocaleString("tr-TR") + " m³" : "") + (yaz.gittiTarih ? ", gitti tarihi " + yaz.gittiTarih : ""));
-      } else { ozet.ayni++; ozet.kayit++; }
+        yaz._g = YAZAN; yaz._z = o.simdi; ozet.gorunur++;
+        degisenler.push(ad + " (" + tablo + "): " + notlar.join(", "));
+      }
       var dk = dokumanlar[s.dokuman] || (dokumanlar[s.dokuman] = { dokuman: s.dokuman, guncelleme: mevcut[tablo][s.dokuman].guncelleme, satirlar: {} });
       dk.satirlar[s.id] = yaz;
     });
