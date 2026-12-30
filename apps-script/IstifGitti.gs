@@ -4,12 +4,13 @@
 // Kadir'in "ORTAK İSTİF DEFTERİ" tablosunu (İSTİFLER ve GİDENLER ARŞİVİ sekmeleri) okur.
 // Barkodsuz bir istif defterde "Gitti" ya da "Yarım" olunca Depo takip uygulamasında
 // (İstif icmal, 2025 istifleri için Devir istifleri) şunları yazar:
-//   • Gitti : Stok durumu = GİTTİ, kalan adet = 0, kalan m³ = 0, Gitti tarihi
+//   • Gitti : Stok durumu = GİTTİ, kalan adet = 0, kalan m³ = 0
 //   • Yarım : Stok durumu = YARIM, kalan adet ve kalan m³ defterdeki gibi
 // Çıkış adet ve çıkış m³ uygulamada kalandan kendiliğinden hesaplanır.
+// Gitti tarihi yazılmaz: defterde gerçek gidiş tarihi yok. O sütun elle doldurulur.
 //
 // Güvenlik:
-//   • Hiçbir satır silinmez, yeni satır açılmaz. Yalnız yukarıdaki dört alana yazılır.
+//   • Hiçbir satır silinmez, yeni satır açılmaz. Yalnız yukarıdaki üç alana yazılır.
 //   • Barkodlu istifler atlanır. Adet ya da m³ tutmayan istif atlanır ve günlüğe yazılır.
 //   • Yalnız ileri gider: GİTTİ olan istif YARIM ya da TAM yapılmaz, kalan artırılmaz.
 //   • Elle düzeltme korunur: betiğin yazdığı bir değeri uygulamada değiştirirseniz betik o istife,
@@ -246,7 +247,6 @@ var GITTI = (function () {
       if (!esitSayi(r.kalanAdet, hedef.kalanAdet)) yaz.kalanAdet = hedef.kalanAdet;
       if (!esitSayi(r.kalanHacim, hedef.kalanHacim)) yaz.kalanHacim = hedef.kalanHacim;
       var gt = r.gittiTarih || "";
-      if (yaz.stok === "GİTTİ" && !gt) { gt = d.tarih || o.bugun; yaz.gittiTarih = gt; }
       var gorunur = Object.keys(yaz).length > 0;
       yaz._es = { imza: imza, stok: hedef.stok, kalanAdet: hedef.kalanAdet, kalanHacim: hedef.kalanHacim, gittiTarih: gt || null, z: o.simdi };
       if (gorunur) {
